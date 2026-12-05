@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Kenolab Zodiac - Hard
+date: 2026-12-4
 categories: [Kenolab, Chain]
 tags: [Kenolab, Chain, CSPT, SSRF, gMSA, ESC16, ESC7, ESC6, Shadowcreds, DPAPI, scriptPath]
 author: Ethicxz
@@ -8,14 +9,13 @@ image: images/zodiac.png
 description: Kenolab Chain Zodiac by Ethicxz
 ---
 
-This lab is a chain, it was made by me for [Kenolab](https://www.kenolab.eu) - I hope you'll like it and don't hesitate to join the Discord to stay updated on upcoming events.
+This lab is a chain, it was made by me for [Kenolab](https://www.kenolab.eu) - I hope you'll like it and don't hesitate to join the Discord to stay updated on upcoming events
 
 # Before Starting
 
 ```bash
 Me > 10.200.0.6
 Target > 10.253.16.5, 10.253.16.6
-
 ```
 <div style="
   background-color: #0d1117;
