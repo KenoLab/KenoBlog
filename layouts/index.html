@@ -12,7 +12,7 @@
 </div>
 {{ end }}
 
-{{ $blogPosts := where .Site.RegularPages ".Section" "blog" }}
+{{ $blogPosts := where .Site.RegularPages "Section" "in" .Site.MainSections }}
 {{ $blogPosts = $blogPosts.ByPublishDate.Reverse }}
 
 {{ if gt (len $blogPosts) 0 }}

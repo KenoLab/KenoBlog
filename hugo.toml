@@ -7,6 +7,8 @@ theme = "BlogRa"
 pluralizeListTitles = false
 summaryLength = 25
 
+mainSections = ["writeups", "fun", "R&D"]
+
 disqusShortname = ""
 
 [params]
@@ -49,7 +51,7 @@ disqusShortname = ""
         [[menu.main]]
             parent = "blog"
             name = "Writeup"
-            url = "/blog/writeups/"
+            url = "/writeups/"
             weight = 1
 
             [menu.main.params]
@@ -59,7 +61,7 @@ disqusShortname = ""
         [[menu.main]]
             parent = "blog"
             name = "Fun"
-            url = "/blog/fun/"
+            url = "/fun/"
             weight = 2
 
             [menu.main.params]
@@ -69,7 +71,7 @@ disqusShortname = ""
         [[menu.main]]
             parent = "blog"
             name = "R&D"
-            url = "/blog/R&D/"
+            url = "/r-and-d/"
             weight = 3
 
             [menu.main.params]

@@ -11,7 +11,7 @@ Kenolab is built and maintained by cybersecurity enthusiasts who enjoy building 
 
 {{< team-member author="anh4ckin" github="https://github.com/4nh4ck1ne" x="https://x.com/LeandreOnizuka" >}}
 
-Currently working on SOC level 3. Passionate about Active Directory stuff and DevSecOps.
+Passionate about Active Directory stuff and DevSecOps.
 
 {{< /team-member >}}
 
