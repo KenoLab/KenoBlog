@@ -49,7 +49,7 @@ disqusShortname = ""
         [[menu.main]]
             parent = "blog"
             name = "Writeup"
-            url = "/blog/writeup/"
+            url = "/blog/writeups/"
             weight = 1
 
             [menu.main.params]
