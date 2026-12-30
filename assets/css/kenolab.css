@@ -584,32 +584,81 @@ code, pre, kbd {
     color: #fff !important;
 }
 
-/* Pagination */
+/* Author pages: small avatar before the title (its height fits in the title, so nothing below moves) */
 
-.pagination .page-link {
-    margin: 0 3px;
-    background-color: var(--keno-purple-900);
-    border-color: var(--keno-border);
-    border-radius: 10px !important;
-    color: var(--keno-purple-light);
+.author-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
 }
 
-.pagination .page-link:hover {
+/* The Adumu font sits high in its line: nudge the text down to center it on the avatar */
+.author-title span {
+    position: relative;
+    top: 0.1em;
+}
+
+.author-title-avatar {
+    flex-shrink: 0;
+    width: 1.2em;
+    height: 1.2em;
+    border: 2px solid var(--keno-purple-700);
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Empty list: a sentence in the space a row of cards would take, so the page numbers stay in place */
+
+.list-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 515px; /* card with an image, a two-line title and one row of tags */
+    margin: 0.5rem 0;
+    color: var(--keno-muted);
+    font-size: 1.25rem;
+    text-align: center;
+}
+
+/* Page numbers: dark rounded squares, purple border on the current page */
+
+.page-numbers .pagination {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 2rem 0;
+}
+
+.page-numbers .page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    height: 42px;
+    margin: 0;
+    padding: 0 0.5rem;
+    border: 1px solid transparent;
+    border-radius: 10px !important;
+    background-color: var(--keno-purple-900);
+    color: var(--keno-muted);
+    font-size: 1rem;
+    line-height: 1;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.page-numbers .page-link:hover {
+    border-color: transparent;
     background-color: var(--keno-purple-800);
-    border-color: var(--keno-purple);
     color: var(--keno-white);
 }
 
-.pagination .page-item.active .page-link {
-    background-color: var(--keno-purple);
+.page-numbers .page-item.active .page-link {
     border-color: var(--keno-purple);
-    color: white;
-}
-
-.pagination .page-item.disabled .page-link {
-    background-color: var(--keno-purple-950);
-    border-color: var(--keno-border);
-    color: #665d70;
+    background-color: var(--keno-purple-900);
+    color: var(--keno-white);
 }
 
 
@@ -738,6 +787,13 @@ code, pre, kbd {
 main.bg-offwhite {
     position: relative;
     isolation: isolate;
+}
+
+/* List pages (authors, sections, tags): space above the title, and the page fills the
+   first screen so the footer comes after it */
+main.bg-offwhite {
+    min-height: calc(100vh - var(--header-h));
+    padding-top: 4rem;
 }
 
 /* Soft purple glow behind the page title (articles and list pages), reaching up behind the header */
