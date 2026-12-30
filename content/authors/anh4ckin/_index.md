@@ -1,5 +1,5 @@
 ---
-title: "anh4ckin"
+title: "Anh4ckin"
 description: "Kenolab CEO"
 avatar: "avatar.png"
 github: "https://github.com/anh4ckin"

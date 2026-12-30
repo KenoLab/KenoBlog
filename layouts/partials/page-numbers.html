@@ -1,0 +1,13 @@
+{{- /* Page numbers (1, 2, 3...) under a list. Unlike Hugo's built-in pagination, it also shows with a single page.
+       Usage: {{ partial "page-numbers.html" $paginator }} */ -}}
+<nav class="page-numbers" aria-label="Pages">
+    <ul class="pagination">
+        {{ range .Pagers }}
+        <li class="page-item{{ if eq .PageNumber $.PageNumber }} active{{ end }}">
+            <a class="page-link" href="{{ .URL }}" aria-label="Page {{ .PageNumber }}"{{ if eq .PageNumber $.PageNumber }} aria-current="page"{{ end }}>{{ .PageNumber }}</a>
+        </li>
+        {{ else }}
+        <li class="page-item active"><span class="page-link" aria-current="page">1</span></li>
+        {{ end }}
+    </ul>
+</nav>

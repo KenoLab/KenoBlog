@@ -1,5 +1,5 @@
 ---
-title: Kenolab Zodiac - Hard
+title: Zodiac - Hard
 date: 2026-12-05
 tags: [Kenolab, Chain, CSPT, SSRF, gMSA, ESC16, ESC7, ESC6, Shadowcreds, DPAPI, scriptPath]
 author: Ethicxz

@@ -1,21 +1,30 @@
 {{ define "main" }}
 
+{{/* Author pages: one row of articles per page */}}
+{{ $isAuthor := and (eq .Kind "term") (eq .Data.Singular "author") }}
+{{ $paginator := .Paginate (.Pages.ByDate.Reverse) (cond $isAuthor 3 9) }}
+
 <main class="bg-offwhite">
     <div class="container-md">
         <div class="row">
-            {{ $paginator := .Paginate (.Pages.ByDate.Reverse) 9 }}
-
-            <h1 class="section-title">
-                {{ .Title }} - (Page {{ $paginator.PageNumber }}/{{ $paginator.TotalPages }})
+            {{ if $isAuthor }}
+            <h1 class="section-title author-title">
+                {{ with .Params.avatar }}{{ with $.Resources.GetMatch . }}
+                <img class="author-title-avatar" src="{{ .RelPermalink }}" alt="">
+                {{ end }}{{ end }}
+                <span>{{ .Title }}'s articles</span>
             </h1>
+            {{ else }}
+            <h1 class="section-title">{{ .Title }}</h1>
+            {{ end }}
 
             {{ range $paginator.Pages }}
             {{ partial "suggestion.html" . }}
+            {{ else }}
+            <p class="list-empty">It's too quiet here, someone is cooking...</p>
             {{ end }}
 
-            <div class="text-center">
-                {{- partial "pagination.html" . -}}
-            </div>
+            {{ partial "page-numbers.html" $paginator }}
         </div>
     </div>
 </main>

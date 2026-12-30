@@ -228,6 +228,21 @@ code, pre, kbd {
     background: url("/img/kenolab-logo.png") center / contain no-repeat;
 }
 
+/* KenoBlog and KenoWiki have their own logo; KenoLab uses the default one above */
+#header .header-brand:has(.brand-blog)::before {
+    background-image: url("/img/kenoblog-logo.png");
+}
+
+#header .header-brand:has(.brand-wiki)::before {
+    background-image: url("/img/kenowiki-logo.png");
+}
+
+/* Center the letters on the logo (the font sits slightly high) */
+#header .header-brand > span {
+    position: relative;
+    top: 0.04em;
+}
+
 /* Links */
 
 #header nav .navbar-nav {
@@ -388,15 +403,28 @@ code, pre, kbd {
     border-color: var(--keno-border) !important;
 }
 
+/* Links centered in the bar whatever the width of the logo and icons on each side */
+@media (min-width: 768px) {
+    #header nav .navbar-nav {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    #header .header-social {
+        margin-left: auto;
+    }
+}
+
 /* Center the menu under its toggle (the mobile menu is static and full width) */
-@media (min-width: 576px) {
+@media (min-width: 768px) {
     #header .dropdown-menu {
         left: 50%;
         transform: translateX(-50%);
     }
 }
 
-@media (max-width: 575.98px) {
+@media (max-width: 767.98px) {
     #header nav .header-social ul {
         margin: 0.5rem 0 0.75rem 0.9rem;
     }
@@ -409,6 +437,155 @@ code, pre, kbd {
 
     #header .dropdown-menu::before {
         display: none;
+    }
+}
+
+
+/* With a mouse the Blog submenu opens on hover, like the site switcher. Touch, keyboard and the
+   burger menu keep Bootstrap's click (.show); page-header.html closes it when the mouse leaves. */
+@media (min-width: 768px) and (hover: hover) {
+    #header .dropdown-menu {
+        display: block;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+            opacity 0.2s ease,
+            visibility 0.2s ease;
+    }
+
+    #header .dropdown:hover .dropdown-menu,
+    #header .dropdown-menu.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* Invisible bridge, so the menu stays open while the mouse crosses the gap */
+    #header .dropdown-menu::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: 100%;
+        left: 0;
+        height: 0.75rem;
+    }
+
+    #header .dropdown:hover .dropdown-toggle {
+        color: var(--keno-purple-light) !important;
+    }
+
+    #header .dropdown:hover .dropdown-toggle::after {
+        transform: translateY(-0.5px) rotate(225deg);
+    }
+}
+
+/* Site switcher: works like a select. The logo and title are the selected site; on mouse hover or
+   keyboard focus a panel unfolds behind them with the other sites, in the same size and style.
+   Touch screens have no hover: tapping the logo toggles .open (script in page-header.html). */
+
+.site-switcher {
+    position: relative;
+    isolation: isolate;
+}
+
+.site-menu {
+    --inset: 6px; /* same space around the options on every side */
+    --pad: 9px;
+    position: absolute;
+    z-index: -1;
+    top: calc(-1 * var(--inset) - 4px);
+    left: calc(-1 * var(--inset) - var(--pad) - 1px);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: calc(100% + 2 * (var(--inset) + var(--pad) + 1px));
+    padding: calc(var(--inset) + 48px + 4px) var(--inset) var(--inset); /* top: room for the selected site */
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    background-color: #1b1228;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease;
+}
+
+/* Small screens: the logo is close to the edge, keep the panel on screen */
+@media (max-width: 767.98px) {
+    .site-menu {
+        --inset: 4px;
+        --pad: 5px;
+    }
+}
+
+#header .site-menu .header-brand {
+    height: 48px;
+    padding: 2px var(--pad) 0;
+    border-radius: 9px;
+    opacity: 0.65;
+    transition:
+        background-color 0.2s ease,
+        opacity 0.2s ease;
+}
+
+#header .site-menu .header-brand:hover,
+#header .site-menu .header-brand:focus-visible {
+    background-color: rgba(168, 85, 247, 0.15);
+    opacity: 1;
+}
+
+/* Each site has its own two-color fade */
+.brand-fade {
+    background: linear-gradient(90deg, var(--from), var(--to));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.brand-blog {
+    --from: #f472b6; /* pink */
+    --to: #c05cf5; /* purple */
+}
+
+.brand-lab {
+    --from: #8447eb; /* purple */
+    --to: #b829ff; /* vivid purple */
+}
+
+.brand-wiki {
+    --from: #d98a55; /* soft orange */
+    --to: #d4707f; /* muted coral, close to the pink of KenoBlog */
+}
+
+/* Same chevron as the Blog menu */
+.site-switcher > .header-brand::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid #d1d5db;
+    border-bottom: 2px solid #d1d5db;
+    transform: translateY(-3px) rotate(45deg);
+    transition: transform 0.2s ease;
+}
+
+.site-switcher.open > .header-brand::after {
+    transform: translateY(1px) rotate(225deg);
+}
+
+.site-switcher.open .site-menu,
+.site-switcher:has(:focus-visible) .site-menu {
+    opacity: 1;
+    visibility: visible;
+}
+
+@media (hover: hover) {
+    .site-switcher:hover > .header-brand::after {
+        transform: translateY(1px) rotate(225deg);
+    }
+
+    .site-switcher:hover .site-menu {
+        opacity: 1;
+        visibility: visible;
     }
 }
 
@@ -584,32 +761,193 @@ code, pre, kbd {
     color: #fff !important;
 }
 
-/* Pagination */
+/* Author pages: small avatar before the title (its height fits in the title, so nothing below moves) */
 
-.pagination .page-link {
-    margin: 0 3px;
-    background-color: var(--keno-purple-900);
-    border-color: var(--keno-border);
-    border-radius: 10px !important;
-    color: var(--keno-purple-light);
+.author-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
 }
 
-.pagination .page-link:hover {
+/* The Adumu font sits high in its line: nudge the text down to center it on the avatar */
+.author-title span {
+    position: relative;
+    top: 0.1em;
+}
+
+.author-title-avatar {
+    flex-shrink: 0;
+    width: 1.2em;
+    height: 1.2em;
+    border: 2px solid var(--keno-purple-700);
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Empty list: a sentence in the space a row of cards would take, so the page numbers stay in place */
+
+.list-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 515px; /* card with an image, a two-line title and one row of tags */
+    margin: 0.5rem 0;
+    color: var(--keno-muted);
+    font-size: 1.25rem;
+    text-align: center;
+}
+
+/* Page numbers: dark rounded squares, purple border on the current page */
+
+.page-numbers .pagination {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 2rem 0;
+}
+
+.page-numbers .page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    height: 42px;
+    margin: 0;
+    padding: 0 0.5rem;
+    border: 1px solid transparent;
+    border-radius: 10px !important;
+    background-color: var(--keno-purple-900);
+    color: var(--keno-muted);
+    font-size: 1rem;
+    line-height: 1;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.page-numbers .page-link:hover {
+    border-color: transparent;
     background-color: var(--keno-purple-800);
-    border-color: var(--keno-purple);
     color: var(--keno-white);
 }
 
-.pagination .page-item.active .page-link {
-    background-color: var(--keno-purple);
+.page-numbers .page-item.active .page-link {
     border-color: var(--keno-purple);
-    color: white;
+    background-color: var(--keno-purple-900);
+    color: var(--keno-white);
 }
 
-.pagination .page-item.disabled .page-link {
-    background-color: var(--keno-purple-950);
-    border-color: var(--keno-border);
-    color: #665d70;
+
+/* Home: hero + latest articles.
+   Phones and tablets: cards stack and the page scrolls.
+   Desktop: both fill exactly the screen below the header. Card images scale with the screen
+   height and the hero takes the remaining space, so the cards are always fully visible with
+   room around them. The footer comes after. */
+
+.home-screen {
+    flex: 1 0 auto;
+}
+
+.home-articles {
+    padding: 1.5rem 0 3rem;
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+    /* Two columns: the third card takes the full second row */
+    .home-articles .suggestion:last-child:nth-child(odd) {
+        width: 100%;
+    }
+}
+
+@media (min-width: 992px) {
+    .home-screen {
+        display: flex;
+        flex-direction: column;
+        min-height: calc(100vh - var(--header-h));
+    }
+
+    .home-screen .kenolab-home-intro {
+        display: flex;
+        flex: 1 0 auto;
+        align-items: center;
+        padding: clamp(16px, 4vh, 64px) 0;
+    }
+
+    .home-screen .kenolab-home-content h1 {
+        font-size: clamp(2.2rem, 6vh, 3.4rem);
+        margin-bottom: clamp(8px, 1.5vh, 20px);
+    }
+
+    .home-screen .kenolab-home-content p {
+        margin-bottom: 0;
+    }
+
+    .home-articles {
+        padding: 0 0 clamp(8px, 10vh - 45px, 96px);
+    }
+
+    .home-articles > .container-md {
+        max-width: 1160px;
+    }
+
+    .home-articles .section-title {
+        margin-bottom: clamp(4px, 5vh - 24px, 32px);
+    }
+
+    /* Shared rows (image, text) keep the titles of the three cards aligned */
+    .home-articles .row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: clamp(100px, 32vh - 100px, 340px) auto;
+        column-gap: clamp(0px, 3vw - 24px, 24px);
+    }
+
+    .home-articles .suggestion {
+        display: grid;
+        grid-row: span 2;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+        width: auto;
+        margin: 0;
+    }
+
+    .home-articles .suggestion > a {
+        position: relative;
+        grid-row: 1;
+        overflow: hidden;
+    }
+
+    .home-articles .suggestion img {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        max-height: none;
+    }
+
+    .home-articles .suggestion .content {
+        grid-row: 2;
+        padding: 0.75rem 1rem;
+    }
+
+    .home-articles .suggestion h3 {
+        font-size: 1.4rem;
+    }
+
+    .home-articles .suggestion .date-time,
+    .home-articles .suggestion .summary {
+        margin-bottom: 0.5rem;
+    }
+
+    .home-articles .suggestion .summary a {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    .home-articles .tags .tag {
+        padding: 0.1rem 0.5rem;
+        font-size: 0.8rem;
+    }
 }
 
 
@@ -626,6 +964,13 @@ code, pre, kbd {
 main.bg-offwhite {
     position: relative;
     isolation: isolate;
+}
+
+/* List pages (authors, sections, tags): space above the title, and the page fills the
+   first screen so the footer comes after it */
+main.bg-offwhite {
+    min-height: calc(100vh - var(--header-h));
+    padding-top: 4rem;
 }
 
 /* Soft purple glow behind the page title (articles and list pages), reaching up behind the header */
@@ -1345,8 +1690,30 @@ main.bg-offwhite::before {
 
 /* 8. Team ------------------------------------------------------------------ */
 
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr; /* every card has the same height */
+    gap: 1.25rem;
+    margin: 2rem 0 4rem;
+}
+
+/* One card per member, same surface as the previous / next article cards */
 .team-member {
-    margin: 30px 0 40px;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    border: 1px solid var(--keno-border);
+    border-radius: var(--keno-radius);
+    background-color: rgba(255, 255, 255, 0.03);
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.team-member:hover {
+    border-color: rgba(168, 85, 247, 0.5);
+    background-color: rgba(168, 85, 247, 0.07);
 }
 
 /* Header containing avatar + username */
@@ -1391,15 +1758,33 @@ main.bg-offwhite::before {
 }
 
 .team-member-content {
+    margin: auto 0; /* centered between the name and the links, whatever its number of lines */
     color: #e6e1eb;
 }
 
-.team-member-content p {
-    margin-bottom: 14px;
+.team-member-content p:last-child {
+    margin-bottom: 0;
 }
 
 .team-member-content ul {
     margin-bottom: 0;
+}
+
+/* Image instead of a bio (class="team-member-media"): fills the text area without making the card taller */
+.team-member-content:has(.team-member-media) {
+    position: relative;
+    flex: 1;
+    min-height: 110px;
+}
+
+.blog-content .team-member-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: cover;
+    object-position: 50% 30%;
 }
 
 /* Link icons (parameters of the team-member shortcode) */
@@ -1408,7 +1793,7 @@ main.bg-offwhite::before {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
-    margin-top: 1rem;
+    padding-top: 18px; /* same as the space under the name */
 }
 
 .blog-content .team-link {
@@ -1444,6 +1829,10 @@ main.bg-offwhite::before {
 }
 
 @media (max-width: 768px) {
+    .team-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
     .team-member-avatar {
         width: 50px;
         height: 50px;
@@ -1457,14 +1846,10 @@ main.bg-offwhite::before {
 
 /* 9. Footer ---------------------------------------------------------------- */
 
+/* Own background and top line, so it reads as a separate block after the content */
 footer {
-    background: linear-gradient(
-        to bottom,
-        var(--keno-purple-950),
-        var(--keno-purple-900)
-    ) !important;
-    border-top: 0 !important;
-    padding-top: 7rem !important; /* taller footer gives the fade more room */
+    background: var(--keno-purple-900) !important;
+    border-top: 1px solid rgba(168, 85, 247, 0.15) !important;
 }
 
 footer p {
@@ -1481,6 +1866,21 @@ footer a:hover {
 
 
 /* 10. 404 ------------------------------------------------------------------ */
+
+/* The message fills the first screen, centered below the header; the footer comes right after it */
+.error-page {
+    display: flex;
+    flex: 1 0 auto;
+    align-items: center;
+    min-height: calc(100vh - var(--header-h));
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+/* Only the footer follows, so the grid must stop with the message */
+.error-page::after {
+    bottom: 0;
+}
 
 .error-code {
     margin-bottom: 0.5rem;
