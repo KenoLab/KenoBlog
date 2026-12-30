@@ -388,15 +388,28 @@ code, pre, kbd {
     border-color: var(--keno-border) !important;
 }
 
+/* Links centered in the bar whatever the width of the logo and icons on each side */
+@media (min-width: 768px) {
+    #header nav .navbar-nav {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    #header .header-social {
+        margin-left: auto;
+    }
+}
+
 /* Center the menu under its toggle (the mobile menu is static and full width) */
-@media (min-width: 576px) {
+@media (min-width: 768px) {
     #header .dropdown-menu {
         left: 50%;
         transform: translateX(-50%);
     }
 }
 
-@media (max-width: 575.98px) {
+@media (max-width: 767.98px) {
     #header nav .header-social ul {
         margin: 0.5rem 0 0.75rem 0.9rem;
     }
@@ -409,6 +422,118 @@ code, pre, kbd {
 
     #header .dropdown-menu::before {
         display: none;
+    }
+}
+
+
+/* Site switcher: works like a select. The logo and title are the selected site; on mouse hover or
+   keyboard focus a panel unfolds behind them with the other sites, in the same size and style.
+   Touch screens have no hover: tapping the logo toggles .open (script in page-header.html). */
+
+.site-switcher {
+    position: relative;
+    isolation: isolate;
+}
+
+.site-menu {
+    --inset: 6px; /* same space around the options on every side */
+    --pad: 9px;
+    position: absolute;
+    z-index: -1;
+    top: calc(-1 * var(--inset) - 4px);
+    left: calc(-1 * var(--inset) - var(--pad) - 1px);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: calc(100% + 2 * (var(--inset) + var(--pad) + 1px));
+    padding: calc(var(--inset) + 48px + 4px) var(--inset) var(--inset); /* top: room for the selected site */
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    background-color: #1b1228;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease;
+}
+
+/* Small screens: the logo is close to the edge, keep the panel on screen */
+@media (max-width: 767.98px) {
+    .site-menu {
+        --inset: 4px;
+        --pad: 5px;
+    }
+}
+
+#header .site-menu .header-brand {
+    height: 48px;
+    padding: 2px var(--pad) 0;
+    border-radius: 9px;
+    opacity: 0.65;
+    transition:
+        background-color 0.2s ease,
+        opacity 0.2s ease;
+}
+
+#header .site-menu .header-brand:hover,
+#header .site-menu .header-brand:focus-visible {
+    background-color: rgba(168, 85, 247, 0.15);
+    opacity: 1;
+}
+
+/* Each site has its own two-color fade */
+.brand-fade {
+    background: linear-gradient(90deg, var(--from), var(--to));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.brand-blog {
+    --from: #f472b6; /* pink */
+    --to: #c05cf5; /* purple */
+}
+
+.brand-lab {
+    --from: #a855f7; /* purple */
+    --to: #d8b4fe; /* lilac */
+}
+
+.brand-wiki {
+    --from: #22d3ee; /* cyan */
+    --to: #60a5fa; /* blue */
+}
+
+/* Same chevron as the Blog menu */
+.site-switcher > .header-brand::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid #d1d5db;
+    border-bottom: 2px solid #d1d5db;
+    transform: translateY(-3px) rotate(45deg);
+    transition: transform 0.2s ease;
+}
+
+.site-switcher.open > .header-brand::after {
+    transform: translateY(1px) rotate(225deg);
+}
+
+.site-switcher.open .site-menu,
+.site-switcher:has(:focus-visible) .site-menu {
+    opacity: 1;
+    visibility: visible;
+}
+
+@media (hover: hover) {
+    .site-switcher:hover > .header-brand::after {
+        transform: translateY(1px) rotate(225deg);
+    }
+
+    .site-switcher:hover .site-menu {
+        opacity: 1;
+        visibility: visible;
     }
 }
 

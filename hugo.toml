@@ -98,15 +98,17 @@ disqusShortname = ""
         url = "/team"
         weight = 3
 
-    [[menu.main]]
+# Site switcher: other sites listed on hover of the navbar logo (this site is the selected one)
+
+    [[menu.sites]]
+        name = "KenoLab"
+        url = "https://www.kenolab.eu"
+        weight = 1
+
+    [[menu.sites]]
         name = "KenoWiki"
         url = "https://wiki.kenolab.eu"
-        weight = 30
-
-    [[menu.main]]
-        name = "Kenolab"
-        url = "https://www.kenolab.eu"
-        weight = 30
+        weight = 2
 
 [markup.goldmark.parser.attribute]
     block = true

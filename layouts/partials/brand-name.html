@@ -1,0 +1,8 @@
+{{- /* Site name with its own two-color fade on the second half: KenoBlog, KenoLab, KenoWiki (colors in kenolab.css) */ -}}
+{{- $name := trim . " " -}}
+{{- $part := strings.TrimPrefix "Keno" $name -}}
+{{- if in (slice "Blog" "Lab" "Wiki") $part -}}
+<span>Keno<span class="brand-fade brand-{{ lower $part }}">{{ $part }}</span></span>
+{{- else -}}
+<span>{{ $name }}</span>
+{{- end -}}

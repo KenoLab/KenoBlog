@@ -1,7 +1,16 @@
 <header id="header">
   <div class="container-md">
-    <nav class="navbar navbar-expand-sm navbar-dark header-bar">
-      <a class="header-brand" href="{{ "/" | relURL }}">{{ .Site.Title }}</a>
+    <nav class="navbar navbar-expand-md navbar-dark header-bar">
+      <div class="site-switcher">
+        <a class="header-brand" href="{{ "/" | relURL }}">{{ partial "brand-name.html" .Site.Title }}</a>
+        {{ with .Site.Menus.sites }}
+        <div class="site-menu">
+          {{ range . }}
+          <a class="header-brand" href="{{ .URL }}">{{ partial "brand-name.html" .Name }}</a>
+          {{ end }}
+        </div>
+        {{ end }}
+      </div>
 
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
         aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -9,7 +18,7 @@
       </button>
 
       <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto">
+        <ul class="navbar-nav">
           {{ range .Site.Menus.main }}
           {{ if .HasChildren }}
           <li class="nav-item dropdown">
@@ -49,3 +58,21 @@
     </nav>
   </div>
 </header>
+
+<script>
+  // Touch screens have no hover: tapping the logo opens the site switcher, tapping elsewhere closes it
+  (function () {
+    var switcher = document.querySelector(".site-switcher");
+    if (!switcher || !switcher.querySelector(".site-menu")) return;
+    var brand = switcher.querySelector(".header-brand");
+    var touch = window.matchMedia("(hover: none)");
+    document.addEventListener("click", function (e) {
+      if (touch.matches && brand.contains(e.target)) {
+        e.preventDefault();
+        switcher.classList.toggle("open");
+      } else if (!switcher.contains(e.target)) {
+        switcher.classList.remove("open");
+      }
+    });
+  })();
+</script>
