@@ -1457,8 +1457,30 @@ main.bg-offwhite::before {
 
 /* 8. Team ------------------------------------------------------------------ */
 
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr; /* every card has the same height */
+    gap: 1.25rem;
+    margin: 2rem 0 4rem;
+}
+
+/* One card per member, same surface as the previous / next article cards */
 .team-member {
-    margin: 30px 0 40px;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    border: 1px solid var(--keno-border);
+    border-radius: var(--keno-radius);
+    background-color: rgba(255, 255, 255, 0.03);
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.team-member:hover {
+    border-color: rgba(168, 85, 247, 0.5);
+    background-color: rgba(168, 85, 247, 0.07);
 }
 
 /* Header containing avatar + username */
@@ -1503,15 +1525,33 @@ main.bg-offwhite::before {
 }
 
 .team-member-content {
+    margin: auto 0; /* centered between the name and the links, whatever its number of lines */
     color: #e6e1eb;
 }
 
-.team-member-content p {
-    margin-bottom: 14px;
+.team-member-content p:last-child {
+    margin-bottom: 0;
 }
 
 .team-member-content ul {
     margin-bottom: 0;
+}
+
+/* Image instead of a bio (class="team-member-media"): fills the text area without making the card taller */
+.team-member-content:has(.team-member-media) {
+    position: relative;
+    flex: 1;
+    min-height: 110px;
+}
+
+.blog-content .team-member-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: cover;
+    object-position: 50% 30%;
 }
 
 /* Link icons (parameters of the team-member shortcode) */
@@ -1520,7 +1560,7 @@ main.bg-offwhite::before {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
-    margin-top: 1rem;
+    padding-top: 18px; /* same as the space under the name */
 }
 
 .blog-content .team-link {
@@ -1556,6 +1596,10 @@ main.bg-offwhite::before {
 }
 
 @media (max-width: 768px) {
+    .team-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
     .team-member-avatar {
         width: 50px;
         height: 50px;
