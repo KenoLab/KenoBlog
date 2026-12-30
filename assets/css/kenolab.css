@@ -1457,14 +1457,10 @@ main.bg-offwhite::before {
 
 /* 9. Footer ---------------------------------------------------------------- */
 
+/* Own background and top line, so it reads as a separate block after the content */
 footer {
-    background: linear-gradient(
-        to bottom,
-        var(--keno-purple-950),
-        var(--keno-purple-900)
-    ) !important;
-    border-top: 0 !important;
-    padding-top: 7rem !important; /* taller footer gives the fade more room */
+    background: var(--keno-purple-900) !important;
+    border-top: 1px solid rgba(168, 85, 247, 0.15) !important;
 }
 
 footer p {
@@ -1481,6 +1477,21 @@ footer a:hover {
 
 
 /* 10. 404 ------------------------------------------------------------------ */
+
+/* The message fills the first screen, centered below the header; the footer comes right after it */
+.error-page {
+    display: flex;
+    flex: 1 0 auto;
+    align-items: center;
+    min-height: calc(100vh - var(--header-h));
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+/* Only the footer follows, so the grid must stop with the message */
+.error-page::after {
+    bottom: 0;
+}
 
 .error-code {
     margin-bottom: 0.5rem;
