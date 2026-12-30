@@ -1,5 +1,7 @@
 {{ define "main" }}
 
+<div class="home-screen">
+
 {{ with .Content }}
 <div class="kenolab-home-intro">
     <div class="container-md">
@@ -17,7 +19,7 @@
 
 {{ if gt (len $blogPosts) 0 }}
 
-<div class="bg-offwhite py-5">
+<div class="bg-offwhite home-articles">
     <div class="container-md">
 
         <h2 class="section-title">
@@ -28,7 +30,7 @@
 
             {{ partial "ads.html" "ads/horizontal-ad.js" }}
 
-            {{ $latestPosts := first 6 $blogPosts }}
+            {{ $latestPosts := first 3 $blogPosts }}
 
             {{ range $latestPosts }}
 
@@ -42,5 +44,7 @@
 </div>
 
 {{ end }}
+
+</div>
 
 {{ end }}

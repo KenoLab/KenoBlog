@@ -613,6 +613,118 @@ code, pre, kbd {
 }
 
 
+/* Home: hero + latest articles.
+   Phones and tablets: cards stack and the page scrolls.
+   Desktop: both fill exactly the screen below the header. Card images scale with the screen
+   height and the hero takes the remaining space, so the cards are always fully visible with
+   room around them. The footer comes after. */
+
+.home-screen {
+    flex: 1 0 auto;
+}
+
+.home-articles {
+    padding: 1.5rem 0 3rem;
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+    /* Two columns: the third card takes the full second row */
+    .home-articles .suggestion:last-child:nth-child(odd) {
+        width: 100%;
+    }
+}
+
+@media (min-width: 992px) {
+    .home-screen {
+        display: flex;
+        flex-direction: column;
+        min-height: calc(100vh - var(--header-h));
+    }
+
+    .home-screen .kenolab-home-intro {
+        display: flex;
+        flex: 1 0 auto;
+        align-items: center;
+        padding: clamp(16px, 4vh, 64px) 0;
+    }
+
+    .home-screen .kenolab-home-content h1 {
+        font-size: clamp(2.2rem, 6vh, 3.4rem);
+        margin-bottom: clamp(8px, 1.5vh, 20px);
+    }
+
+    .home-screen .kenolab-home-content p {
+        margin-bottom: 0;
+    }
+
+    .home-articles {
+        padding: 0 0 clamp(8px, 10vh - 45px, 96px);
+    }
+
+    .home-articles > .container-md {
+        max-width: 1160px;
+    }
+
+    .home-articles .section-title {
+        margin-bottom: clamp(4px, 5vh - 24px, 32px);
+    }
+
+    /* Shared rows (image, text) keep the titles of the three cards aligned */
+    .home-articles .row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: clamp(100px, 32vh - 100px, 340px) auto;
+        column-gap: clamp(0px, 3vw - 24px, 24px);
+    }
+
+    .home-articles .suggestion {
+        display: grid;
+        grid-row: span 2;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+        width: auto;
+        margin: 0;
+    }
+
+    .home-articles .suggestion > a {
+        position: relative;
+        grid-row: 1;
+        overflow: hidden;
+    }
+
+    .home-articles .suggestion img {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        max-height: none;
+    }
+
+    .home-articles .suggestion .content {
+        grid-row: 2;
+        padding: 0.75rem 1rem;
+    }
+
+    .home-articles .suggestion h3 {
+        font-size: 1.4rem;
+    }
+
+    .home-articles .suggestion .date-time,
+    .home-articles .suggestion .summary {
+        margin-bottom: 0.5rem;
+    }
+
+    .home-articles .suggestion .summary a {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    .home-articles .tags .tag {
+        padding: 0.1rem 0.5rem;
+        font-size: 0.8rem;
+    }
+}
+
+
 /* 7. Article --------------------------------------------------------------- */
 
 .blog-content {
