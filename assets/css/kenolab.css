@@ -228,6 +228,15 @@ code, pre, kbd {
     background: url("/img/kenolab-logo.png") center / contain no-repeat;
 }
 
+/* KenoBlog and KenoWiki have their own logo; KenoLab uses the default one above */
+#header .header-brand:has(.brand-blog)::before {
+    background-image: url("/img/kenoblog-logo.png");
+}
+
+#header .header-brand:has(.brand-wiki)::before {
+    background-image: url("/img/kenowiki-logo.png");
+}
+
 /* Center the letters on the logo (the font sits slightly high) */
 #header .header-brand > span {
     position: relative;
@@ -432,6 +441,43 @@ code, pre, kbd {
 }
 
 
+/* With a mouse the Blog submenu opens on hover, like the site switcher. Touch, keyboard and the
+   burger menu keep Bootstrap's click (.show); page-header.html closes it when the mouse leaves. */
+@media (min-width: 768px) and (hover: hover) {
+    #header .dropdown-menu {
+        display: block;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+            opacity 0.2s ease,
+            visibility 0.2s ease;
+    }
+
+    #header .dropdown:hover .dropdown-menu,
+    #header .dropdown-menu.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* Invisible bridge, so the menu stays open while the mouse crosses the gap */
+    #header .dropdown-menu::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: 100%;
+        left: 0;
+        height: 0.75rem;
+    }
+
+    #header .dropdown:hover .dropdown-toggle {
+        color: var(--keno-purple-light) !important;
+    }
+
+    #header .dropdown:hover .dropdown-toggle::after {
+        transform: translateY(-0.5px) rotate(225deg);
+    }
+}
+
 /* Site switcher: works like a select. The logo and title are the selected site; on mouse hover or
    keyboard focus a panel unfolds behind them with the other sites, in the same size and style.
    Touch screens have no hover: tapping the logo toggles .open (script in page-header.html). */
@@ -502,13 +548,13 @@ code, pre, kbd {
 }
 
 .brand-lab {
-    --from: #a855f7; /* purple */
-    --to: #d8b4fe; /* lilac */
+    --from: #8447eb; /* purple */
+    --to: #b829ff; /* vivid purple */
 }
 
 .brand-wiki {
-    --from: #22d3ee; /* cyan */
-    --to: #60a5fa; /* blue */
+    --from: #d98a55; /* soft orange */
+    --to: #d4707f; /* muted coral, close to the pink of KenoBlog */
 }
 
 /* Same chevron as the Blog menu */

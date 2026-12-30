@@ -60,6 +60,18 @@
 </header>
 
 <script>
+  // The Blog submenu opens on hover (CSS): if it was also clicked, close it when the mouse leaves
+  document.querySelectorAll("#header .dropdown").forEach(function (item) {
+    item.addEventListener("mouseleave", function () {
+      var toggle = item.querySelector(".dropdown-toggle");
+      var desktop = window.matchMedia("(min-width: 768px) and (hover: hover)").matches;
+      if (!desktop || !toggle.classList.contains("show")) return;
+      var menu = bootstrap.Dropdown.getInstance(toggle);
+      if (menu) menu.hide();
+      toggle.blur();
+    });
+  });
+
   // Touch screens have no hover: tapping the logo opens the site switcher, tapping elsewhere closes it
   (function () {
     var switcher = document.querySelector(".site-switcher");
