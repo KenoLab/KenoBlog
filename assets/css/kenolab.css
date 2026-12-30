@@ -228,6 +228,12 @@ code, pre, kbd {
     background: url("/img/kenolab-logo.png") center / contain no-repeat;
 }
 
+/* Center the letters on the logo (the font sits slightly high) */
+#header .header-brand > span {
+    position: relative;
+    top: 0.04em;
+}
+
 /* Links */
 
 #header nav .navbar-nav {
