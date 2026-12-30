@@ -99,7 +99,7 @@ disqusShortname = ""
         weight = 3
 
     [[menu.main]]
-        name = "Wiki"
+        name = "KenoWiki"
         url = "https://wiki.kenolab.eu"
         weight = 30
 
