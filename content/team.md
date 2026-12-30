@@ -17,6 +17,14 @@ Passionate about Active Directory stuff and DevSecOps.
 
 ---
 
+{{< team-member author="talace" blog="https://blog.talace.re/" x="https://x.com/Talace_" >}}
+
+I like to build (& break) things
+
+{{< /team-member >}}
+
+---
+
 {{< team-member author="ethicxz" hackthebox="https://app.hackthebox.com/public/users/1704836" blog="https://ethicxz.github.io/" x="https://x.com/ethicxz" >}}
 
 babyfoot player.
