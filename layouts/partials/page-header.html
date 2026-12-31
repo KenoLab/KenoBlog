@@ -3,88 +3,53 @@
     <nav class="navbar navbar-expand-md navbar-dark header-bar">
       <div class="site-switcher">
         <a class="header-brand" href="{{ "/" | relURL }}">{{ partial "brand-name.html" .Site.Title }}</a>
-        {{ with .Site.Menus.sites }}
-        <div class="site-menu">
-          {{ range . }}
-          <a class="header-brand" href="{{ .URL }}">{{ partial "brand-name.html" .Name }}</a>
-          {{ end }}
-        </div>
+        {{ range .Site.Menus.sites }}
+        <a class="header-brand site-other" href="{{ .URL }}" aria-label="{{ .Name }}">
+          <span class="site-name"><span class="site-pad">{{ partial "brand-name.html" .Name }}</span></span>
+        </a>
         {{ end }}
       </div>
 
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
         aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
+        <span class="menu-lines" aria-hidden="true"></span>
       </button>
 
       <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav">
+        <ul class="navbar-nav ms-auto">
           {{ range .Site.Menus.main }}
-          {{ if .HasChildren }}
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
-              {{ .Name }}
-            </a>
-            <div class="dropdown-menu">
-              {{ range .Children }}
-              {{ if eq .Name "divider" }}
-                <div class="dropdown-divider"></div>
-              {{ else }}
-                <a class="dropdown-item" href="{{ .URL }}">
-                  {{ with .Params.icon }}<span class="dropdown-icon"><i class="fas {{ . }}"></i></span>{{ end }}
-                  <span class="dropdown-text">
-                    <span class="dropdown-title">{{ .Name }}</span>
-                    {{ with .Params.description }}<span class="dropdown-desc">{{ . }}</span>{{ end }}
-                  </span>
-                </a>
-              {{ end }}
-              {{ end }}
-            </div>
-          </li>
-          {{ else }}
+          {{ $active := hasPrefix $.RelPermalink (.URL | relURL) }}
           <li class="nav-item">
-            <a class="nav-link {{ if eq .URL $.RelPermalink }}active{{ end }}" href="{{ .URL }}">
-              {{ .Name }}
-            </a>
+            <a class="nav-link{{ if $active }} active{{ end }}" href="{{ .URL | relURL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
           </li>
-          {{ end }}
           {{ end }}
         </ul>
-
-        <div class="header-social">
-          {{ partial "social-media-presence.html" . }}
-        </div>
       </div>
     </nav>
   </div>
 </header>
 
 <script>
-  // The Blog submenu opens on hover (CSS): if it was also clicked, close it when the mouse leaves
-  document.querySelectorAll("#header .dropdown").forEach(function (item) {
-    item.addEventListener("mouseleave", function () {
-      var toggle = item.querySelector(".dropdown-toggle");
-      var desktop = window.matchMedia("(min-width: 768px) and (hover: hover)").matches;
-      if (!desktop || !toggle.classList.contains("show")) return;
-      var menu = bootstrap.Dropdown.getInstance(toggle);
-      if (menu) menu.hide();
-      toggle.blur();
-    });
-  });
-
-  // Touch screens have no hover: tapping the logo opens the site switcher, tapping elsewhere closes it
+  // Touch screens have no hover: the first tap on another site's logo shows its name, the second one opens it
   (function () {
-    var switcher = document.querySelector(".site-switcher");
-    if (!switcher || !switcher.querySelector(".site-menu")) return;
-    var brand = switcher.querySelector(".header-brand");
+    var others = document.querySelectorAll(".site-switcher .site-other");
     var touch = window.matchMedia("(hover: none)");
+
+    // Exact name widths for the unfold animation (they depend on the font and the screen size)
+    function measure() {
+      others.forEach(function (site) {
+        site.style.setProperty("--name-width", site.querySelector(".site-pad").offsetWidth + "px");
+      });
+    }
+    document.fonts.ready.then(measure);
+    window.addEventListener("resize", measure);
+
     document.addEventListener("click", function (e) {
-      if (touch.matches && brand.contains(e.target)) {
-        e.preventDefault();
-        switcher.classList.toggle("open");
-      } else if (!switcher.contains(e.target)) {
-        switcher.classList.remove("open");
-      }
+      others.forEach(function (site) {
+        var tapped = site.contains(e.target);
+        if (tapped && touch.matches && !site.classList.contains("open")) e.preventDefault();
+        site.classList.toggle("open", tapped);
+      });
     });
   })();
 </script>

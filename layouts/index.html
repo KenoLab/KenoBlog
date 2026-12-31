@@ -1,50 +1,45 @@
 {{ define "main" }}
 
-<div class="home-screen">
+{{ $posts := (where .Site.RegularPages "Section" "in" .Site.MainSections).ByPublishDate.Reverse }}
 
-{{ with .Content }}
-<div class="kenolab-home-intro">
-    <div class="container-md">
-        <div class="row">
-            <div class="kenolab-home-content">
-                {{ . }}
+{{/* Page 1 starts with the latest article large; every page holds five articles */}}
+{{ $paginator := .Paginate $posts 5 }}
+{{ $first := eq $paginator.PageNumber 1 }}
+
+<main class="home bg-offwhite">
+    <div class="container-md home-width">
+
+        {{ if and $first .Content }}<div class="home-intro">{{ .Content }}</div>{{ end }}
+
+        {{ range first (cond $first 1 0) $paginator.Pages }}
+        <article class="home-lead">
+            <div class="home-lead-media">{{ partial "card-image.html" . }}</div>
+            <div>
+                <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+                {{ with .Description }}<p class="home-summary">{{ . }}</p>{{ end }}
+                <div class="home-meta home-bylines">
+                    {{ partial "byline.html" . }}
+                    <span>{{ .Date.Format "Jan 2, 2006" }} &centerdot; {{ partial "time-to-read.html" . }}</span>
+                </div>
+                <div class="tags">
+                    {{ range first 3 .Params.tags }}
+                    <a href="{{ (print "tags/" (. | urlize) | relURL) }}"><span class="tag">{{ . }}</span></a>
+                    {{ end }}
+                    {{ if gt (len .Params.tags) 3 }}<span class="home-more">+{{ sub (len .Params.tags) 3 }}</span>{{ end }}
+                </div>
             </div>
-        </div>
-    </div>
-</div>
-{{ end }}
+        </article>
+        {{ end }}
 
-{{ $blogPosts := where .Site.RegularPages "Section" "in" .Site.MainSections }}
-{{ $blogPosts = $blogPosts.ByPublishDate.Reverse }}
-
-{{ if gt (len $blogPosts) 0 }}
-
-<div class="bg-offwhite home-articles">
-    <div class="container-md">
-
-        <h2 class="section-title">
-            Latest articles
-        </h2>
-
-        <div class="row">
-
-            {{ partial "ads.html" "ads/horizontal-ad.js" }}
-
-            {{ $latestPosts := first 3 $blogPosts }}
-
-            {{ range $latestPosts }}
-
-                {{ partial "suggestion.html" . }}
-
+        <ul class="home-list">
+            {{ range after (cond $first 1 0) $paginator.Pages }}
+            {{ partial "post-row.html" . }}
             {{ end }}
+        </ul>
 
-        </div>
+        {{ if gt $paginator.TotalPages 1 }}{{ partial "page-numbers.html" $paginator }}{{ end }}
 
     </div>
-</div>
-
-{{ end }}
-
-</div>
+</main>
 
 {{ end }}

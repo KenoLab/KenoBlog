@@ -17,19 +17,28 @@ hugo server -D
 
 ## Write a post
 
-Create `content/blog/<section>/<post-name>/index.md` (sections: `writeup`, `fun`, `R&D`) and put the images next to it.
+Create `content/<section>/<post-name>/index.md` (sections: `writeups`, `fun`, `r-and-d`) and put the images next to it. The home page, section pages, page numbers and author bylines are built from the front matter.
 
 ```yaml
 ---
 title: "My post"
 date: 2026-10-05
-description: "One sentence for the cards."
+description: "One sentence shown under the title."
 tags: ["tag1", "tag2"]
 image: cover.png
 authors:
   - "author-folder-name"   # a folder in content/authors/
 ---
 ```
+
+- `description`: the only text shown under the title in lists, no excerpt is generated.
+- `image`: optional. If set, the file must exist or the build fails.
+- `date`: a post dated in the future stays hidden until a build that runs after that date.
+- `draft: true`: visible with `hugo server -D` only, never published.
+
+The home page shows five posts per page, with the newest one large on the first page. Section pages show nine per page.
+
+A new section also needs to be added to `mainSections` and to the menu in `hugo.toml`.
 
 Callouts: start a quote with `> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]`.
 

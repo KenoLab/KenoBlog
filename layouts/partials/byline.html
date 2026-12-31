@@ -1,0 +1,9 @@
+{{- /* Small avatar and name of each author of a post */ -}}
+{{- range .GetTerms "authors" -}}
+<a class="byline" href="{{ .RelPermalink }}">
+    {{- $term := . -}}
+    {{- with .Params.avatar -}}
+        {{- with $term.Resources.GetMatch . -}}<img src="{{ .RelPermalink }}" alt="">{{- end -}}
+    {{- end -}}
+    <span>{{ .LinkTitle }}</span></a>
+{{- end -}}

@@ -1,0 +1,22 @@
+<footer class="py-4">
+    <div class="container-md footer-bar">
+        <p>{{ .Site.Params.footer }}</p>
+        <nav class="footer-links" aria-label="Footer">
+            <a href="{{ "tags/" | relURL }}">Tags</a>
+            {{ range slice
+                (dict "url" .Site.Params.twitter "svg" "x" "label" "X")
+                (dict "url" .Site.Params.github "svg" "github" "label" "GitHub")
+                (dict "url" .Site.Params.linkedin "svg" "linkedin" "label" "LinkedIn")
+            }}
+                {{ $def := . }}
+                {{ with $def.url }}
+                <a href="{{ . }}" target="_blank" rel="noopener"{{ if eq $def.svg "x" }} aria-label="{{ $def.label }}"{{ end }}>
+                    {{- with resources.Get (printf "icons/%s.svg" $def.svg) -}}
+                        {{- .Content | replaceRE "<title>[^<]*</title>" "" | replaceRE "<svg " "<svg aria-hidden=\"true\" focusable=\"false\" " | safeHTML -}}
+                    {{- end -}}
+                    {{ if ne $def.svg "x" }}{{ $def.label }}{{ end }}</a>
+                {{ end }}
+            {{ end }}
+        </nav>
+    </div>
+</footer>

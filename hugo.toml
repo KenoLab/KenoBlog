@@ -7,7 +7,7 @@ theme = "BlogRa"
 pluralizeListTitles = false
 summaryLength = 25
 
-mainSections = ["writeups", "fun", "R&D"]
+mainSections = ["writeups", "fun", "r-and-d"]
 
 disqusShortname = ""
 
@@ -39,66 +39,26 @@ disqusShortname = ""
 [menu]
 
     [[menu.main]]
-        name = "Home"
-        url = "/"
+        name = "Writeups"
+        url = "/writeups/"
         weight = 1
 
     [[menu.main]]
-        identifier = "blog"
-        name = "Blog"
+        name = "Fun"
+        url = "/fun/"
         weight = 2
 
-        [[menu.main]]
-            parent = "blog"
-            name = "Writeup"
-            url = "/writeups/"
-            weight = 1
-
-            [menu.main.params]
-                description = "Lab and CTF solutions"
-                icon = "fa-flag-checkered"
-
-        [[menu.main]]
-            parent = "blog"
-            name = "Fun"
-            url = "/fun/"
-            weight = 2
-
-            [menu.main.params]
-                description = "Tech and other questionable ideas"
-                icon = "fa-ghost"
-
-        [[menu.main]]
-            parent = "blog"
-            name = "R&D"
-            url = "/r-and-d/"
-            weight = 3
-
-            [menu.main.params]
-                description = "Research from the Kenolab team"
-                icon = "fa-flask"
-
-        [[menu.main]]
-            parent = "blog"
-            name = "divider"
-            weight = 4
-
-        [[menu.main]]
-            parent = "blog"
-            name = "Tags"
-            url = "/tags/"
-            weight = 5
-
-            [menu.main.params]
-                description = "Browse articles by topic"
-                icon = "fa-tags"
+    [[menu.main]]
+        name = "R&D"
+        url = "/r-and-d/"
+        weight = 3
 
     [[menu.main]]
         name = "Team"
-        url = "/team"
-        weight = 3
+        url = "/team/"
+        weight = 4
 
-# Site switcher: other sites listed on hover of the navbar logo (this site is the selected one)
+# Site switcher: other sites shown as logos next to the navbar brand (name on hover)
 
     [[menu.sites]]
         name = "KenoLab"

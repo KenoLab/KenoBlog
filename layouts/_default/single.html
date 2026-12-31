@@ -13,52 +13,38 @@
             <!-- Article -->
             <div class="col-md-12 col-lg-8 px-lg-4{{ if $hasToc }} col-xl-9 article-col-toc{{ end }}">
                 {{ partial "ads.html" "ads/horizontal-ad.js" }}
-                <!-- Title -->
-                <h1 class="title">
-                    {{ .Title }}
-                </h1>
-                <!-- Metadata -->
-                <div class="article-meta mb-4">
-                    {{ partial "authors.html" . }}
-                    {{ with .Params.tags }}
-                        <div class="tags article-tags">
-                            {{ range . }}
-                                <a href="{{ (print "tags/" (. | urlize) | relURL) }}">
-                                    <span class="tag bg-dark">
-                                        {{ . }}
-                                    </span>
-                                </a>
+                <!-- Header: title, description and author, with the cover beside them. Pages such as Team only have the title. -->
+                {{ $article := in .Site.MainSections .Section }}
+                <header class="article-header">
+                    <div>
+                        <h1 class="title">{{ .Title }}</h1>
+                        {{ if $article }}
+                            {{ with .Description }}<p class="article-lead">{{ . }}</p>{{ end }}
+                            <div class="article-byline">
+                                {{ partial "byline.html" . }}
+                                <span>{{ .Date.Format "Jan 2, 2006" }} &centerdot; {{ partial "time-to-read.html" . }}</span>
+                            </div>
+                            {{ with .Params.tags }}
+                                <div class="tags article-tags">
+                                    {{ range $i, $tag := . }}
+                                        {{/* a new line after every fifth tag */}}
+                                        {{ if and $i (eq (mod $i 5) 0) }}<span class="tag-break"></span>{{ end }}
+                                        <a href="{{ (print "tags/" (. | urlize) | relURL) }}"><span class="tag">{{ . }}</span></a>
+                                    {{ end }}
+                                </div>
                             {{ end }}
-                        </div>
-                    {{ end }}
-                    <div class="date-time">
-                        {{ partial "date.html" .Date }}
-                        &centerdot;
-                        {{ partial "time-to-read.html" . }}
+                        {{ end }}
                     </div>
-                </div>
-                <!-- Cover image -->
-                {{ with .Params.image }}
-                    {{ if or (hasPrefix . "http://") (hasPrefix . "https://") }}
-                        <figure>
-                            <img
-                                id="cover-image"
-                                src="{{ . }}"
-                                alt="{{ $.Title }}"
-                            >
-                        </figure>
-                    {{ else }}
-                        {{ with $.Page.Resources.GetMatch . }}
-                            <figure>
-                                <img
-                                    id="cover-image"
-                                    src="{{ .RelPermalink }}"
-                                    alt="{{ $.Title }}"
-                                >
-                            </figure>
+                    {{ with .Params.image }}
+                        {{ if or (hasPrefix . "http://") (hasPrefix . "https://") }}
+                            <figure><img id="cover-image" src="{{ . }}" alt="{{ $.Title }}"></figure>
+                        {{ else }}
+                            {{ with $.Page.Resources.GetMatch . }}
+                                <figure><img id="cover-image" src="{{ .RelPermalink }}" alt="{{ $.Title }}"></figure>
+                            {{ end }}
                         {{ end }}
                     {{ end }}
-                {{ end }}
+                </header>
                 <!--
                     Mobile / Tablet TOC
                     Hidden on XL screens because the sidebar TOC is used.
@@ -78,10 +64,10 @@
                 <!-- Article content -->
                 {{ .Content }}
                 <!-- Share -->
-                {{ partial "social-media-share.html" . }}
-                <!-- Previous / next article (oldest to newest across all blog posts) -->
-                {{ if eq .Section "blog" }}
-                    {{ $posts := (where .Site.RegularPages "Section" "blog").ByPublishDate }}
+                {{ if in .Site.MainSections .Section }}{{ partial "social-media-share.html" . }}{{ end }}
+                <!-- Previous / next article (oldest to newest across all sections) -->
+                {{ if in .Site.MainSections .Section }}
+                    {{ $posts := (where .Site.RegularPages "Section" "in" .Site.MainSections).ByPublishDate }}
                     {{ $prev := "" }}
                     {{ $next := "" }}
                     {{ range $i, $p := $posts }}
@@ -239,7 +225,7 @@
         });
 
         var headings = Array.prototype.filter.call(
-            document.querySelectorAll('.blog-content h2[id], .blog-content h3[id], .blog-content h4[id]'),
+            document.querySelectorAll('.blog-content h1[id], .blog-content h2[id], .blog-content h3[id], .blog-content h4[id]'),
             function (h) { return byId[h.id]; }
         );
         if (!headings.length) return;

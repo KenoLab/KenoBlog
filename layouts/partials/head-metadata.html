@@ -38,7 +38,7 @@
 {{ end }}
 
 <!-- Google Analytics -->
-{{ if not hugo.IsServer }}
+{{ if and (not hugo.IsServer) .Site.Params.googleAnalytics }}
     {{ partial "googleAnalytics.html" . }}
 {{ end }}
 

@@ -6,8 +6,8 @@
    2. Fonts
    3. Base
    4. Header
-   5. Home hero
-   6. Cards, tags, section titles, pagination
+   5. 404 background and text
+   6. Tags, section titles, pagination
    7. Article (page, glow, code, tables, callouts, TOC, extras)
    8. Team
    9. Footer
@@ -15,32 +15,29 @@
    11. Accessibility
    ========================================================================== */
 
-
 /* 1. Tokens ---------------------------------------------------------------- */
 
 :root {
-    --keno-black: #0d0718;
+    --keno-black: #120716;
 
-    --keno-purple-950: #0d0718;
-    --keno-purple-900: #170d21;
-    --keno-purple-800: #241333;
-    --keno-purple-700: #382052;
+    --keno-purple-950: #120716;
+    --keno-purple-900: #1b0c21;
+    --keno-purple-800: #2a1332;
+    --keno-purple-700: #451d50;
 
-    --keno-purple: #a855f7;
-    --keno-purple-light: #b66cf8;
-    --keno-purple-lighter: #f5f3ff;
+    --keno-accent: #d946ef;
+    --keno-accent-light: #e879f9;
+    --keno-accent-lighter: #fdf4ff;
 
     --keno-white: #f8f7fb;
     --keno-muted: #aaa3b5;
 
     --keno-border: rgba(255, 255, 255, 0.1);
-    --keno-card: #18181b;
     --keno-radius: 16px;
 
     /* Minimum header height. The hero grid and the page glows reach up by this much. */
     --header-h: 72px;
 }
-
 
 /* 2. Fonts ----------------------------------------------------------------- */
 
@@ -90,7 +87,6 @@
     unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
-
 /* 3. Base ------------------------------------------------------------------ */
 
 html,
@@ -114,11 +110,11 @@ body > .bg-offwhite {
 }
 
 a {
-    color: var(--keno-purple-light);
+    color: var(--keno-accent-light);
 }
 
 a:hover {
-    color: var(--keno-purple-lighter);
+    color: var(--keno-accent-lighter);
 }
 
 h1, h2, h3,
@@ -135,7 +131,7 @@ code, pre, kbd {
 }
 
 ::selection {
-    background: rgba(168, 85, 247, 0.4);
+    background: rgba(217, 70, 239, 0.4);
     color: #fff;
 }
 
@@ -147,7 +143,7 @@ code, pre, kbd {
 
 * {
     scrollbar-width: thin;
-    scrollbar-color: rgba(168, 85, 247, 0.45) transparent;
+    scrollbar-color: rgba(217, 70, 239, 0.45) transparent;
 }
 
 /* Older Safari and Chrome, which don't support the standard properties above */
@@ -168,7 +164,7 @@ code, pre, kbd {
     }
 
     ::-webkit-scrollbar-thumb:hover {
-        background-color: var(--keno-purple);
+        background-color: var(--keno-accent);
     }
 }
 
@@ -181,7 +177,6 @@ code, pre, kbd {
     position: relative;
 }
 
-
 /* 4. Header ---------------------------------------------------------------- */
 
 #header {
@@ -191,7 +186,7 @@ code, pre, kbd {
     box-sizing: border-box;
     min-height: var(--header-h);
     padding-top: 0;
-    background-color: rgba(13, 7, 24, 0.55) !important;
+    background-color: rgba(18, 7, 22, 0.55) !important;
     border-bottom: 0;
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
@@ -243,10 +238,10 @@ code, pre, kbd {
     top: 0.04em;
 }
 
-/* Links */
+/* Links: plain text on the right, the current section underlined in the KenoBlog pink */
 
 #header nav .navbar-nav {
-    gap: 0.25rem;
+    gap: 1.75rem;
 }
 
 #header nav .navbar-nav > li {
@@ -254,284 +249,200 @@ code, pre, kbd {
 }
 
 #header .nav-link {
-    padding: 0.5rem 0.9rem;
-    color: #d1d5db !important;
+    position: relative;
+    padding: 0.5rem 0;
+    color: var(--keno-muted) !important;
+    font-size: 0.95rem;
     transition: color 0.2s ease;
 }
 
 #header .nav-link:hover,
-#header .nav-link:focus {
-    color: var(--keno-purple-light) !important;
+#header .nav-link.active {
+    color: var(--keno-white) !important;
 }
 
-/* Dropdown chevron: replaces Bootstrap's solid triangle, flips while the menu is open */
-
-#header .dropdown-toggle::after {
-    width: 6px;
-    height: 6px;
-    margin-left: 0.5rem;
-    vertical-align: middle;
-    border-top: 0;
-    border-left: 0;
-    border-right: 2px solid currentColor;
-    border-bottom: 2px solid currentColor;
-    transform: translateY(-2px) rotate(45deg);
-    transition: transform 0.2s ease;
-}
-
-#header .dropdown-toggle.show::after {
-    transform: translateY(2px) rotate(225deg);
-}
-
-/* Social icons */
-
-#header nav .header-social ul {
-    display: flex;
-    align-items: center;
-    gap: 0.9rem;
-    margin: 0 0 0 1.25rem;
-    padding: 0;
-    list-style: none;
-}
-
-#header nav .header-social li {
-    padding: 0;
-    margin: 0;
-}
-
-#header .header-social a {
-    color: #d1d5db;
-    font-size: 1.1rem;
-    transition: color 0.2s ease;
-}
-
-#header .header-social a:hover {
-    color: #fff;
-}
-
-/* Blog submenu */
-
-#header .dropdown-menu {
-    min-width: 15rem;
-    margin-top: 0.5rem;
-    padding: 0.4rem;
-    background-color: #1b1228 !important;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 14px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
-}
-
-/* Tooltip arrow pointing at the toggle */
-#header .dropdown-menu::before {
+#header .nav-link.active::after {
     content: "";
     position: absolute;
-    top: -8px;
-    left: calc(50% - 7px);
-    width: 14px;
-    height: 14px;
-    background-color: #1b1228;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    border-left: 1px solid rgba(255, 255, 255, 0.08);
-    border-top-left-radius: 3px;
-    transform: rotate(45deg);
-}
-
-#header .dropdown-item {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    padding: 0.5rem 0.6rem;
-    border-radius: 10px;
-    color: #d1d5db !important;
-    white-space: normal;
-    transition:
-        background-color 0.2s ease,
-        color 0.2s ease;
-}
-
-#header .dropdown-item:hover,
-#header .dropdown-item:focus {
-    background-color: rgba(255, 255, 255, 0.06) !important;
-    color: #fff !important;
-}
-
-/* Icon tile + title and description (set per entry in hugo.toml: params.icon and params.description) */
-
-#header .dropdown-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 30px;
-    height: 30px;
-    border: 1px solid rgba(168, 85, 247, 0.3);
-    border-radius: 8px;
-    background-color: rgba(168, 85, 247, 0.15);
-    color: var(--keno-purple-light);
-    font-size: 0.8rem;
-    transition:
-        background-color 0.2s ease,
-        color 0.2s ease;
-}
-
-#header .dropdown-item:hover .dropdown-icon,
-#header .dropdown-item:focus .dropdown-icon {
-    background-color: rgba(168, 85, 247, 0.3);
-    color: #fff;
-}
-
-#header .dropdown-text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.3;
-}
-
-#header .dropdown-title {
-    color: #fff;
-    font-size: 0.9rem;
-    font-weight: 600;
-}
-
-#header .dropdown-desc {
-    margin-top: 0.05rem;
-    color: var(--keno-muted);
-    font-size: 0.74rem;
-}
-
-#header .dropdown-divider {
-    margin: 0.4rem 0.5rem;
-    border-color: var(--keno-border) !important;
-}
-
-/* Links centered in the bar whatever the width of the logo and icons on each side */
-@media (min-width: 768px) {
-    #header nav .navbar-nav {
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
-    }
-
-    #header .header-social {
-        margin-left: auto;
-    }
-}
-
-/* Center the menu under its toggle (the mobile menu is static and full width) */
-@media (min-width: 768px) {
-    #header .dropdown-menu {
-        left: 50%;
-        transform: translateX(-50%);
-    }
+    right: 0;
+    bottom: 0.15rem;
+    left: 0;
+    height: 1px;
+    background-color: var(--keno-accent-light);
 }
 
 @media (max-width: 767.98px) {
-    #header nav .header-social ul {
-        margin: 0.5rem 0 0.75rem 0.9rem;
+    #header nav .navbar-nav {
+        gap: 0;
+        align-items: flex-start;
+        margin: 0.25rem 0 0.75rem;
     }
 
-    /* Same compact card as desktop, aligned with the link text (no arrow: it isn't floating) */
-    #header .dropdown-menu {
-        width: fit-content;
-        margin: 0.25rem 0 0.75rem 0.9rem;
+    /* The logo row keeps its height when the menu opens below it */
+    #header .site-switcher {
+        min-height: var(--header-h);
     }
+}
 
-    #header .dropdown-menu::before {
+/* Menu button on phones: two thin lines, a cross while the menu is open */
+
+#header .navbar-toggler {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+}
+
+#header .navbar-toggler:focus-visible {
+    outline: 2px solid var(--keno-accent-light);
+}
+
+@media (min-width: 768px) {
+    #header .navbar-toggler {
         display: none;
     }
 }
 
-
-/* With a mouse the Blog submenu opens on hover, like the site switcher. Touch, keyboard and the
-   burger menu keep Bootstrap's click (.show); page-header.html closes it when the mouse leaves. */
-@media (min-width: 768px) and (hover: hover) {
-    #header .dropdown-menu {
-        display: block;
-        opacity: 0;
-        visibility: hidden;
-        transition:
-            opacity 0.2s ease,
-            visibility 0.2s ease;
-    }
-
-    #header .dropdown:hover .dropdown-menu,
-    #header .dropdown-menu.show {
-        opacity: 1;
-        visibility: visible;
-    }
-
-    /* Invisible bridge, so the menu stays open while the mouse crosses the gap */
-    #header .dropdown-menu::after {
-        content: "";
-        position: absolute;
-        right: 0;
-        bottom: 100%;
-        left: 0;
-        height: 0.75rem;
-    }
-
-    #header .dropdown:hover .dropdown-toggle {
-        color: var(--keno-purple-light) !important;
-    }
-
-    #header .dropdown:hover .dropdown-toggle::after {
-        transform: translateY(-0.5px) rotate(225deg);
-    }
+.menu-lines,
+.menu-lines::before,
+.menu-lines::after {
+    display: block;
+    width: 20px;
+    height: 1.5px;
+    background-color: var(--keno-white);
 }
 
-/* Site switcher: works like a select. The logo and title are the selected site; on mouse hover or
-   keyboard focus a panel unfolds behind them with the other sites, in the same size and style.
-   Touch screens have no hover: tapping the logo toggles .open (script in page-header.html). */
+.menu-lines {
+    position: relative;
+    background-color: transparent;
+}
+
+.menu-lines::before,
+.menu-lines::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    transition: transform 0.2s ease;
+}
+
+.menu-lines::before {
+    transform: translateY(-4px);
+}
+
+.menu-lines::after {
+    transform: translateY(4px);
+}
+
+.navbar-toggler[aria-expanded="true"] .menu-lines::before {
+    transform: rotate(45deg);
+}
+
+.navbar-toggler[aria-expanded="true"] .menu-lines::after {
+    transform: rotate(-45deg);
+}
+
+/* Site switcher: the current site, then the logos of the other ones. A logo unfolds its name on
+   mouse hover or keyboard focus. Touch screens have no hover: the first tap adds .open
+   (script in page-header.html), the second one follows the link. */
 
 .site-switcher {
-    position: relative;
-    isolation: isolate;
-}
-
-.site-menu {
-    --inset: 6px; /* same space around the options on every side */
-    --pad: 9px;
-    position: absolute;
-    z-index: -1;
-    top: calc(-1 * var(--inset) - 4px);
-    left: calc(-1 * var(--inset) - var(--pad) - 1px);
     display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: calc(100% + 2 * (var(--inset) + var(--pad) + 1px));
-    padding: calc(var(--inset) + 48px + 4px) var(--inset) var(--inset); /* top: room for the selected site */
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 14px;
-    background-color: #1b1228;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    align-items: center;
+    gap: 1.25rem;
+}
+
+/* Width set from the name by the script in page-header.html, so it animates to the exact size */
+#header .site-other {
+    gap: 0;
+    font-size: 1.5rem;
+}
+
+#header .site-other::before {
+    width: 34px;
+    height: 34px;
+    filter: grayscale(1);
+    opacity: 0.45;
+    transition:
+        filter 0.3s ease,
+        opacity 0.3s ease;
+}
+
+.site-name {
+    max-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
     opacity: 0;
-    visibility: hidden;
     transition:
-        opacity 0.2s ease,
-        visibility 0.2s ease;
-}
-
-/* Small screens: the logo is close to the edge, keep the panel on screen */
-@media (max-width: 767.98px) {
-    .site-menu {
-        --inset: 4px;
-        --pad: 5px;
-    }
-}
-
-#header .site-menu .header-brand {
-    height: 48px;
-    padding: 2px var(--pad) 0;
-    border-radius: 9px;
-    opacity: 0.65;
-    transition:
-        background-color 0.2s ease,
+        max-width 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.08s,
         opacity 0.2s ease;
 }
 
-#header .site-menu .header-brand:hover,
-#header .site-menu .header-brand:focus-visible {
-    background-color: rgba(168, 85, 247, 0.15);
+.site-pad {
+    display: block;
+    width: max-content;
+    padding-left: 0.5rem;
+}
+
+#header .site-other:focus-visible::before,
+#header .site-other.open::before {
+    filter: none;
     opacity: 1;
+}
+
+.site-other:focus-visible .site-name,
+.site-other.open .site-name {
+    max-width: var(--name-width, 10em);
+    opacity: 1;
+    transition-delay: 0s;
+}
+
+@media (hover: hover) {
+    #header .site-other:hover::before {
+        filter: none;
+        opacity: 1;
+    }
+
+    .site-other:hover .site-name {
+        max-width: var(--name-width, 10em);
+        opacity: 1;
+        transition-delay: 0s;
+    }
+}
+
+/* Tablets and phones: smaller, so that an unfolded name fits */
+@media (max-width: 991.98px) {
+    .site-switcher {
+        gap: 0.75rem;
+    }
+
+    #header .header-brand {
+        font-size: 1.3rem;
+    }
+
+    #header .header-brand::before {
+        width: 30px;
+        height: 30px;
+    }
+
+    #header .site-other {
+        font-size: 1.2rem;
+    }
+
+    #header .site-other::before {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+/* Narrow phones: the current site keeps only its logo while another name is unfolded */
+@media (max-width: 419.98px) {
+    .site-switcher:has(.open) > .header-brand:first-child > span {
+        display: none;
+    }
 }
 
 /* Each site has its own two-color fade */
@@ -543,8 +454,8 @@ code, pre, kbd {
 }
 
 .brand-blog {
-    --from: #f472b6; /* pink */
-    --to: #c05cf5; /* purple */
+    --from: #e879f9; /* fuchsia */
+    --to: #c05cf5; /* violet */
 }
 
 .brand-lab {
@@ -557,40 +468,7 @@ code, pre, kbd {
     --to: #d4707f; /* muted coral, close to the pink of KenoBlog */
 }
 
-/* Same chevron as the Blog menu */
-.site-switcher > .header-brand::after {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border-right: 2px solid #d1d5db;
-    border-bottom: 2px solid #d1d5db;
-    transform: translateY(-3px) rotate(45deg);
-    transition: transform 0.2s ease;
-}
-
-.site-switcher.open > .header-brand::after {
-    transform: translateY(1px) rotate(225deg);
-}
-
-.site-switcher.open .site-menu,
-.site-switcher:has(:focus-visible) .site-menu {
-    opacity: 1;
-    visibility: visible;
-}
-
-@media (hover: hover) {
-    .site-switcher:hover > .header-brand::after {
-        transform: translateY(1px) rotate(225deg);
-    }
-
-    .site-switcher:hover .site-menu {
-        opacity: 1;
-        visibility: visible;
-    }
-}
-
-
-/* 5. Home hero ------------------------------------------------------------- */
+/* 5. 404 background and text ----------------------------------------------- */
 
 .kenolab-home-intro {
     position: relative;
@@ -599,32 +477,13 @@ code, pre, kbd {
     background: var(--keno-black);
 }
 
-/* Purple glow, reaching up behind the sticky header */
+/* One faint light behind the 404 message, reaching up behind the header */
 .kenolab-home-intro::before {
     content: "";
     position: absolute;
     inset: calc(-1 * var(--header-h)) 0 0 0;
     z-index: -1;
-    background:
-        radial-gradient(70% 45% at 50% var(--header-h), rgba(147, 51, 234, 0.4), transparent),
-        radial-gradient(45% 30% at 15% 55%, rgba(139, 92, 246, 0.3), transparent),
-        radial-gradient(45% 30% at 85% 40%, rgba(192, 38, 211, 0.25), transparent);
-    -webkit-mask-image: linear-gradient(#000 70%, transparent);
-    mask-image: linear-gradient(#000 70%, transparent);
-}
-
-/* Faint grid, also reaching up behind the header and down into the next section */
-.kenolab-home-intro::after {
-    content: "";
-    position: absolute;
-    inset: calc(-1 * var(--header-h)) 0 -220px 0;
-    z-index: -1;
-    pointer-events: none;
-    background:
-        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 48px 48px,
-        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 48px 48px;
-    -webkit-mask-image: linear-gradient(#000 50%, transparent 100%);
-    mask-image: linear-gradient(#000 50%, transparent 100%);
+    background: radial-gradient(70% 45% at 50% var(--header-h), rgba(192, 38, 211, 0.14), transparent);
 }
 
 .kenolab-home-content {
@@ -651,7 +510,7 @@ code, pre, kbd {
 }
 
 .kenolab-home-content strong {
-    color: var(--keno-purple-light);
+    color: var(--keno-accent-light);
 }
 
 @media (max-width: 768px) {
@@ -660,8 +519,7 @@ code, pre, kbd {
     }
 }
 
-
-/* 6. Cards, tags, section titles, pagination ------------------------------- */
+/* 6. Tags, section titles, pagination -------------------------------------- */
 
 .section-title {
     color: var(--keno-white) !important;
@@ -673,82 +531,15 @@ code, pre, kbd {
 }
 
 .section-title a:hover {
-    color: var(--keno-purple-light) !important;
-}
-
-/* Cards
-   The theme builds the gutter with a thick border on .suggestion, so keep a
-   transparent border for spacing and draw the visible edge with ::after. */
-
-.suggestion {
-    position: relative;
-    background-color: var(--keno-card) !important;
-    background-clip: padding-box;
-    border: 0.6rem solid transparent !important;
-    border-radius: calc(var(--keno-radius) + 0.6rem);
-    overflow: hidden;
-    transition:
-        filter 0.3s ease,
-        transform 0.3s ease;
-}
-
-.suggestion::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border: 1px solid rgba(51, 65, 85, 0.5);
-    border-radius: var(--keno-radius);
-    pointer-events: none;
-    transition: border-color 0.3s ease;
-}
-
-.suggestion:hover {
-    filter: drop-shadow(0 10px 20px rgba(168, 85, 247, 0.18));
-    transform: translateY(-3px);
-}
-
-.suggestion:hover::after {
-    border-color: rgba(168, 85, 247, 0.5);
-}
-
-/* The image fades into the card just above the title */
-.suggestion img {
-    transition: transform 0.4s ease;
-    -webkit-mask-image: linear-gradient(#000 55%, transparent 100%);
-    mask-image: linear-gradient(#000 55%, transparent 100%);
-}
-
-.suggestion:hover img {
-    transform: scale(1.04);
-}
-
-.suggestion .content h3 a {
-    color: var(--keno-white) !important;
-}
-
-.suggestion .content h3 a:hover {
-    color: var(--keno-purple-light) !important;
-}
-
-.suggestion .content .date-time .date,
-.suggestion .content .date-time .time-to-read {
-    color: var(--keno-muted) !important;
-}
-
-.suggestion .content .summary a {
-    color: #ddd8e5 !important;
-}
-
-.suggestion .content .summary a:hover {
-    color: var(--keno-white) !important;
+    color: var(--keno-accent-light) !important;
 }
 
 /* Tags as pills */
 
 .tags .tag {
-    background-color: #7e22ce !important;
-    color: #fff !important;
-    border: 1px solid #7e22ce;
+    background-color: rgba(217, 70, 239, 0.12) !important;
+    color: var(--keno-accent-light) !important;
+    border: 1px solid transparent;
     border-radius: 0;
     padding: 0.2rem 0.75rem;
     font-size: 1rem;
@@ -756,9 +547,9 @@ code, pre, kbd {
 }
 
 .tags .tag:hover {
-    background-color: var(--keno-purple) !important;
-    border-color: var(--keno-purple);
-    color: #fff !important;
+    background-color: rgba(217, 70, 239, 0.24) !important;
+    border-color: transparent;
+    color: var(--keno-accent-light) !important;
 }
 
 /* Author pages: small avatar before the title (its height fits in the title, so nothing below moves) */
@@ -833,123 +624,169 @@ code, pre, kbd {
 }
 
 .page-numbers .page-item.active .page-link {
-    border-color: var(--keno-purple);
+    border-color: var(--keno-accent);
     background-color: var(--keno-purple-900);
     color: var(--keno-white);
 }
 
+/* Home: a short introduction, the latest article large, older ones as rows */
 
-/* Home: hero + latest articles.
-   Phones and tablets: cards stack and the page scrolls.
-   Desktop: both fill exactly the screen below the header. Card images scale with the screen
-   height and the hero takes the remaining space, so the cards are always fully visible with
-   room around them. The footer comes after. */
-
-.home-screen {
+.home {
     flex: 1 0 auto;
+    padding: 3rem 0 4rem;
 }
 
-.home-articles {
-    padding: 1.5rem 0 3rem;
+.home-width {
+    max-width: 960px;
 }
 
-@media (min-width: 768px) and (max-width: 991.98px) {
-    /* Two columns: the third card takes the full second row */
-    .home-articles .suggestion:last-child:nth-child(odd) {
-        width: 100%;
+.home-intro {
+    margin-bottom: 2.5rem;
+    color: var(--keno-muted);
+}
+
+.home-intro h1 {
+    color: var(--keno-white);
+    margin-bottom: 0.4rem;
+    font-size: 1.5rem;
+}
+
+.home-intro p {
+    margin: 0;
+}
+
+.home h2 a,
+.home h3 a {
+    color: var(--keno-white);
+    text-decoration: none;
+}
+
+.home h2 a:hover,
+.home h3 a:hover {
+    color: var(--keno-accent-light);
+}
+
+.home-lead {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 2rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--keno-border);
+}
+
+.home-lead-media img,
+.home-thumb img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.home-lead h2 {
+    font-size: 2.25rem;
+}
+
+.home-summary {
+    margin-bottom: 0.5rem;
+    color: #ddd8e5;
+}
+
+.home-meta {
+    color: var(--keno-muted);
+    font-size: 0.9rem;
+}
+
+.home .tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.home .tags .tag {
+    padding: 0.15rem 0.55rem;
+    font-size: 0.8rem;
+}
+
+.home-more {
+    color: var(--keno-muted);
+    font-size: 0.8rem;
+}
+
+.home-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.home-row {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr) 8rem;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--keno-border);
+}
+
+.home-row time {
+    color: var(--keno-muted);
+    font-size: 0.9rem;
+}
+
+.home-row h3 {
+    margin-bottom: 0.3rem;
+    font-size: 1.35rem;
+}
+
+.home-row .home-summary {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+@media (max-width: 767.98px) {
+    .home {
+        padding-top: 2rem;
+    }
+
+    .home-lead {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    .home-lead h2 {
+        font-size: 1.75rem;
+    }
+
+    .home-row {
+        grid-template-columns: minmax(0, 1fr) 6rem;
+        gap: 0.25rem 1rem;
+    }
+
+    .home-row time {
+        grid-column: 1 / -1;
+    }
+
+    .home-row .home-summary {
+        display: none;
     }
 }
 
-@media (min-width: 992px) {
-    .home-screen {
-        display: flex;
-        flex-direction: column;
-        min-height: calc(100vh - var(--header-h));
-    }
+/* Section, tag and author pages: same rows as the home page */
 
-    .home-screen .kenolab-home-intro {
-        display: flex;
-        flex: 1 0 auto;
-        align-items: center;
-        padding: clamp(16px, 4vh, 64px) 0;
-    }
-
-    .home-screen .kenolab-home-content h1 {
-        font-size: clamp(2.2rem, 6vh, 3.4rem);
-        margin-bottom: clamp(8px, 1.5vh, 20px);
-    }
-
-    .home-screen .kenolab-home-content p {
-        margin-bottom: 0;
-    }
-
-    .home-articles {
-        padding: 0 0 clamp(8px, 10vh - 45px, 96px);
-    }
-
-    .home-articles > .container-md {
-        max-width: 1160px;
-    }
-
-    .home-articles .section-title {
-        margin-bottom: clamp(4px, 5vh - 24px, 32px);
-    }
-
-    /* Shared rows (image, text) keep the titles of the three cards aligned */
-    .home-articles .row {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        grid-template-rows: clamp(100px, 32vh - 100px, 340px) auto;
-        column-gap: clamp(0px, 3vw - 24px, 24px);
-    }
-
-    .home-articles .suggestion {
-        display: grid;
-        grid-row: span 2;
-        grid-template-rows: subgrid;
-        row-gap: 0;
-        width: auto;
-        margin: 0;
-    }
-
-    .home-articles .suggestion > a {
-        position: relative;
-        grid-row: 1;
-        overflow: hidden;
-    }
-
-    .home-articles .suggestion img {
-        position: absolute;
-        inset: 0;
-        height: 100%;
-        max-height: none;
-    }
-
-    .home-articles .suggestion .content {
-        grid-row: 2;
-        padding: 0.75rem 1rem;
-    }
-
-    .home-articles .suggestion h3 {
-        font-size: 1.4rem;
-    }
-
-    .home-articles .suggestion .date-time,
-    .home-articles .suggestion .summary {
-        margin-bottom: 0.5rem;
-    }
-
-    .home-articles .suggestion .summary a {
-        font-size: 1rem;
-        line-height: 1.5;
-    }
-
-    .home-articles .tags .tag {
-        padding: 0.1rem 0.5rem;
-        font-size: 0.8rem;
-    }
+.list-page .section-title {
+    justify-content: flex-start;
+    margin-bottom: 1rem;
+    text-align: left;
 }
 
+.list-page .home-list {
+    border-top: 1px solid var(--keno-border);
+}
+
+.list-page .list-empty {
+    min-height: 240px;
+}
 
 /* 7. Article --------------------------------------------------------------- */
 
@@ -985,16 +822,9 @@ main.bg-offwhite::before {
     z-index: -1;
     pointer-events: none;
     background:
-        radial-gradient(60% 70% at 50% 60px, rgba(147, 51, 234, 0.3), transparent),
-        radial-gradient(35% 50% at 10% 140px, rgba(139, 92, 246, 0.15), transparent),
-        radial-gradient(35% 50% at 90% 120px, rgba(192, 38, 211, 0.12), transparent);
+        radial-gradient(60% 70% at 50% 60px, rgba(192, 38, 211, 0.12), transparent);
     -webkit-mask-image: linear-gradient(#000 40%, transparent 100%);
     mask-image: linear-gradient(#000 40%, transparent 100%);
-}
-
-.blog-content .title {
-    margin-top: 3.5rem;
-    color: var(--keno-white) !important;
 }
 
 .blog-content h1,
@@ -1019,11 +849,12 @@ main.bg-offwhite::before {
     }
 }
 
-/* The cover spans the full article width (the theme caps every image at 25rem tall) */
-.blog-content #cover-image {
-    width: 100%;
-    height: auto;
-    max-height: none;
+/* Room between a heading and its text */
+.blog-content h1:not(.title),
+.blog-content h2,
+.blog-content h3,
+.blog-content h4 {
+    margin-bottom: 1rem;
 }
 
 /* More room above each chapter */
@@ -1036,26 +867,21 @@ main.bg-offwhite::before {
 }
 
 .blog-content a {
-    color: var(--keno-purple-light);
+    color: var(--keno-accent-light);
 }
 
 .blog-content a:hover {
-    color: var(--keno-purple-lighter);
-}
-
-.blog-content .date-time,
-.blog-content .date {
-    color: var(--keno-muted);
+    color: var(--keno-accent-lighter);
 }
 
 /* Rounded article images; avatars keep their own round shape */
-.blog-content img:not(.team-member-avatar):not(.article-author-avatar) {
+.blog-content img:not(.team-member-avatar) {
     border-radius: 12px;
 }
 
 .blog-content blockquote {
     background-color: var(--keno-purple-900) !important;
-    border-left-color: var(--keno-purple) !important;
+    border-left-color: var(--keno-accent) !important;
     border-radius: 0 12px 12px 0;
     color: #ddd8e5;
 }
@@ -1063,11 +889,12 @@ main.bg-offwhite::before {
 /* Inline code */
 
 .blog-content code:not(pre code) {
-    padding: 0.15rem 0.35rem;
+    padding: 0.1rem 0.3rem;
     background-color: var(--keno-purple-800);
-    border: 1px solid var(--keno-border);
-    border-radius: 6px;
-    color: var(--keno-purple-lighter);
+    border: 0;
+    font-size: 0.82em;
+    border-radius: 4px;
+    color: var(--keno-accent-lighter);
 }
 
 /* Every code block: fenced with a language (.highlight pre) or without (bare pre) */
@@ -1075,11 +902,11 @@ main.bg-offwhite::before {
 .blog-content .highlight pre,
 .blog-content pre {
     padding: 1rem 1.25rem;
-    background-color: #09060f !important;
+    background-color: #0b040e !important;
     border: 1px solid var(--keno-border);
     border-radius: 12px;
     color: var(--keno-white);
-    font-size: 0.95rem;
+    font-size: 0.85rem;
     line-height: 1.6;
 }
 
@@ -1098,7 +925,7 @@ main.bg-offwhite::before {
     margin-bottom: 1.25rem;
     border: 1px solid var(--keno-border);
     border-radius: 12px;
-    background-color: #09060f;
+    background-color: #0b040e;
     overflow: hidden;
 }
 
@@ -1149,7 +976,7 @@ main.bg-offwhite::before {
 
 .copy-code:hover,
 .copy-code:focus-visible {
-    background-color: rgba(168, 85, 247, 0.18);
+    background-color: rgba(217, 70, 239, 0.18);
     color: #fff;
 }
 
@@ -1205,7 +1032,7 @@ main.bg-offwhite::before {
 }
 
 .blog-content tbody tr:hover td {
-    background-color: rgba(168, 85, 247, 0.07);
+    background-color: rgba(217, 70, 239, 0.07);
 }
 
 /* Callouts (> [!NOTE], > [!TIP], ...) */
@@ -1243,7 +1070,7 @@ main.bg-offwhite::before {
 }
 
 .blog-content .callout-important {
-    --callout-color: #c084fc;
+    --callout-color: #e879f9;
 }
 
 .blog-content .callout-warning {
@@ -1260,7 +1087,7 @@ main.bg-offwhite::before {
     margin-left: 0.5rem;
     font-size: 1.25em;
     line-height: 1;
-    color: var(--keno-purple-light);
+    color: var(--keno-accent-light);
     font-weight: 400;
     text-decoration: none;
     opacity: 0;
@@ -1315,91 +1142,96 @@ main.bg-offwhite::before {
     object-fit: contain;
 }
 
-/* Article metadata: authors, then tags across the full width, then date */
+/* Article header: title, description, author and date, tags */
 
-.blog-content .article-tags {
+.article-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem 2rem;
+    margin: 3.5rem 0 2.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--keno-border);
+}
+
+.article-header figure {
+    margin: 0;
+}
+
+.blog-content .article-header .title {
+    margin: 0 0 0.75rem;
+    color: var(--keno-white) !important;
+}
+
+/* The cover is never cropped */
+.blog-content #cover-image {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 300px;
+}
+
+@media (min-width: 768px) {
+    .article-header:has(figure) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+        padding-inline: 1.5rem;
+        column-gap: 2rem;
+    }
+
+    .article-header figure {
+        justify-self: end;
+    }
+}
+
+.article-lead {
+    margin-bottom: 1rem;
+    color: var(--keno-muted);
+    font-size: 1.2rem;
+    line-height: 1.6;
+}
+
+.article-byline {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    width: 100%;
-    /* Two rows of tags at most; the rest are hidden */
-    max-height: calc(2 * 1.75rem + 8px);
-    overflow: hidden;
-    margin-bottom: 12px;
-    text-align: left;
+    align-items: center;
+    gap: 0.4rem 1rem;
+    margin-bottom: 0.9rem;
+    color: var(--keno-muted);
+    font-size: 0.95rem;
+}
+
+.blog-content .article-tags {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.4rem;
+}
+
+.blog-content .tag-break {
+    flex-basis: 100%;
+}
+
+/* Phones wrap naturally: forced lines would leave single tags alone */
+@media (max-width: 767.98px) {
+    .blog-content .tag-break {
+        display: none;
+    }
+
+    .blog-content .article-tags {
+        gap: 0.4rem;
+    }
+}
+
+.blog-content .article-tags a {
+    text-decoration: none;
 }
 
 .blog-content .article-tags .tag {
     display: block;
-    height: 1.75rem;
     margin: 0;
-    padding-top: 0;
-    padding-bottom: 0;
-    line-height: calc(1.75rem - 2px);
-}
-
-.blog-content .article-tags a {
-    display: block;
-    text-decoration: none;
-}
-
-/* Authors */
-
-.article-authors {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin: 28px 0 20px;
-}
-
-.article-author {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
-
-.article-author-avatar-link {
-    display: block;
-    flex-shrink: 0;
-}
-
-.article-author-avatar {
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid var(--keno-purple-700);
-    transition:
-        border-color 0.2s ease,
-        transform 0.2s ease;
-}
-
-.article-author-avatar:hover {
-    border-color: var(--keno-purple-light);
-    transform: scale(1.05);
-}
-
-.article-author-info {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.2;
-}
-
-.article-author-label {
-    color: var(--keno-muted);
-    font-size: 0.85rem;
-}
-
-.article-author-name {
-    color: var(--keno-white);
-    font-size: 1.15rem;
-    font-weight: 600;
-    text-decoration: none;
-}
-
-.article-author-name:hover {
-    color: var(--keno-purple-light);
+    padding: 0.1rem 0.55rem;
+    font-size: 0.8rem;
 }
 
 /* Table of contents: minimal docs style */
@@ -1461,8 +1293,8 @@ main.bg-offwhite::before {
 }
 
 .article-toc-sidebar #TableOfContents a.active {
-    color: var(--keno-purple-light);
-    border-left-color: var(--keno-purple);
+    color: var(--keno-accent-light);
+    border-left-color: var(--keno-accent);
 }
 
 /* Small scrollbar */
@@ -1476,8 +1308,8 @@ main.bg-offwhite::before {
     border-radius: 4px;
 }
 
-/* Mobile / tablet: a round button fixed to the bottom-right corner that opens the
-   table of contents as a panel on its left (script at the bottom of single.html). */
+/* Mobile / tablet: a button fixed to the bottom-right corner that opens the table of
+   contents as a panel above it (script at the bottom of single.html). */
 
 .toc-fab {
     position: fixed;
@@ -1487,46 +1319,40 @@ main.bg-offwhite::before {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 46px;
-    height: 46px;
+    width: 44px;
+    height: 44px;
     padding: 0;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 50%;
-    background-color: #1b1228;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-    color: #d1d5db;
-    font-size: 1.05rem;
+    border: 1px solid var(--keno-border);
+    border-radius: 10px;
+    background-color: var(--keno-purple-900);
+    color: var(--keno-white);
+    font-size: 0.95rem;
     cursor: pointer;
-    transition:
-        background-color 0.2s ease,
-        border-color 0.2s ease,
-        color 0.2s ease;
+    transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .toc-fab:hover,
 .toc-fab[aria-expanded="true"] {
-    border-color: rgba(168, 85, 247, 0.5);
-    background-color: #2a1a40;
-    color: #fff;
+    border-color: var(--keno-accent);
+    color: var(--keno-accent-light);
 }
 
 .article-toc-mobile {
     position: fixed;
-    right: calc(1rem + 46px + 0.5rem);
-    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    right: 1rem;
+    bottom: calc(1rem + 44px + 0.5rem + env(safe-area-inset-bottom, 0px));
     z-index: 60;
-    width: min(22rem, calc(100vw - 5.5rem));
-    max-height: 50vh;
+    width: min(20rem, calc(100vw - 2rem));
+    max-height: 60vh;
     overflow-y: auto;
-    padding: 1rem 1.1rem;
-    background-color: #1b1228;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 14px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
-    transform-origin: bottom right;
+    padding: 1rem 1rem 0.75rem;
+    background-color: var(--keno-purple-900);
+    border: 1px solid var(--keno-border);
+    border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     opacity: 0;
     visibility: hidden;
-    transform: scale(0.96) translateX(8px);
+    transform: translateY(8px);
     transition:
         opacity 0.2s ease,
         transform 0.2s ease,
@@ -1539,18 +1365,35 @@ main.bg-offwhite::before {
     transform: none;
 }
 
+/* Same list as the desktop sidebar: a thin rail, the current section marked on it */
+.article-toc-mobile #TableOfContents {
+    border-left: 1px solid var(--keno-border);
+}
+
+.article-toc-mobile #TableOfContents a {
+    display: block;
+    margin-left: -1px;
+    padding: 6px 0 6px 12px;
+    border-left: 2px solid transparent;
+    line-height: 1.35;
+}
+
+.article-toc-mobile #TableOfContents a.active {
+    border-left-color: var(--keno-accent);
+}
+
 .article-toc-mobile #TableOfContents ul {
     list-style: none;
     margin-bottom: 0;
     padding-left: 0;
 }
 
-.article-toc-mobile #TableOfContents ul ul {
-    padding-left: 18px;
+.article-toc-mobile #TableOfContents ul ul a {
+    padding-left: 26px;
 }
 
 .article-toc-mobile #TableOfContents li {
-    margin: 4px 0;
+    margin: 0;
 }
 
 .article-toc-mobile #TableOfContents a {
@@ -1564,7 +1407,7 @@ main.bg-offwhite::before {
 }
 
 .article-toc-mobile #TableOfContents a.active {
-    color: var(--keno-purple-light);
+    color: var(--keno-accent-light);
 }
 
 /* Heading hierarchy: top level bold and bright, nested levels lighter */
@@ -1581,77 +1424,60 @@ main.bg-offwhite::before {
     font-weight: 400;
 }
 
-/* Share buttons */
+/* Share links and previous / next article: plain text between thin lines */
 
-#social-media-share .share-title {
-    margin-bottom: 1rem;
-    color: var(--keno-muted);
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-}
-
-#social-media-share .share-buttons {
+#social-media-share {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 1.25rem;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem 2rem;
+    margin: 3rem 0 1.5rem;
+    color: var(--keno-muted);
+    font-size: 0.9rem;
 }
 
-#social-media-share .share-buttons a {
+.share-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.blog-content #social-media-share a {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 52px;
-    height: 52px;
-    border: 1px solid var(--keno-border);
-    border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.03);
-    color: #d1d5db;
-    font-size: 1.25rem;
-    transition:
-        background-color 0.2s ease,
-        border-color 0.2s ease,
-        color 0.2s ease,
-        transform 0.2s ease;
+    gap: 0.45rem;
+    color: var(--keno-muted);
+    text-decoration: none;
 }
 
-#social-media-share .share-buttons a:hover {
-    background-color: rgba(168, 85, 247, 0.18);
-    border-color: rgba(168, 85, 247, 0.5);
-    color: #fff;
-    transform: translateY(-2px);
+.blog-content #social-media-share a:hover {
+    color: var(--keno-white);
 }
 
-/* Previous / next article */
+#social-media-share svg {
+    width: 0.9rem;
+    height: 0.9rem;
+    fill: currentColor;
+}
 
 .post-nav {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    margin: 2.5rem 0 1rem;
+    gap: 2rem;
+    padding: 1.5rem 0 2rem;
+    border-top: 1px solid var(--keno-border);
 }
 
 .blog-content .post-nav-link {
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
-    padding: 1rem 1.25rem;
-    border: 1px solid var(--keno-border);
-    border-radius: 12px;
-    background-color: rgba(255, 255, 255, 0.03);
+    gap: 0.25rem;
     color: var(--keno-white);
     text-decoration: none;
-    transition:
-        background-color 0.2s ease,
-        border-color 0.2s ease;
 }
 
 .blog-content .post-nav-link:hover {
-    border-color: rgba(168, 85, 247, 0.5);
-    background-color: rgba(168, 85, 247, 0.1);
-    color: var(--keno-white);
+    color: var(--keno-accent-light);
 }
 
 .post-nav-next {
@@ -1661,21 +1487,19 @@ main.bg-offwhite::before {
 
 .post-nav-label {
     color: var(--keno-muted);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.85rem;
 }
 
 .post-nav-title {
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.4;
+    font-family: "Adumu", "Inter", serif;
+    font-size: 1.2rem;
+    line-height: 1.3;
 }
 
 @media (max-width: 575.98px) {
     .post-nav {
         grid-template-columns: 1fr;
+        gap: 1rem;
     }
 
     .post-nav-next {
@@ -1687,6 +1511,13 @@ main.bg-offwhite::before {
     }
 }
 
+/* Inline code in the table of contents reads as normal text */
+.blog-content #TableOfContents code {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+}
 
 /* 8. Team ------------------------------------------------------------------ */
 
@@ -1712,8 +1543,8 @@ main.bg-offwhite::before {
 }
 
 .team-member:hover {
-    border-color: rgba(168, 85, 247, 0.5);
-    background-color: rgba(168, 85, 247, 0.07);
+    border-color: rgba(217, 70, 239, 0.5);
+    background-color: rgba(217, 70, 239, 0.07);
 }
 
 /* Header containing avatar + username */
@@ -1742,7 +1573,7 @@ main.bg-offwhite::before {
 }
 
 .team-member-avatar:hover {
-    border-color: var(--keno-purple-light);
+    border-color: var(--keno-accent-light);
     transform: scale(1.05);
 }
 
@@ -1754,7 +1585,7 @@ main.bg-offwhite::before {
 }
 
 .team-member-name:hover {
-    color: var(--keno-purple-light) !important;
+    color: var(--keno-accent-light) !important;
 }
 
 .team-member-content {
@@ -1822,8 +1653,8 @@ main.bg-offwhite::before {
 }
 
 .blog-content .team-link:hover {
-    background-color: rgba(168, 85, 247, 0.18);
-    border-color: rgba(168, 85, 247, 0.5);
+    background-color: rgba(217, 70, 239, 0.18);
+    border-color: rgba(217, 70, 239, 0.5);
     color: #fff;
     transform: translateY(-2px);
 }
@@ -1843,13 +1674,12 @@ main.bg-offwhite::before {
     }
 }
 
-
 /* 9. Footer ---------------------------------------------------------------- */
 
 /* Own background and top line, so it reads as a separate block after the content */
 footer {
     background: var(--keno-purple-900) !important;
-    border-top: 1px solid rgba(168, 85, 247, 0.15) !important;
+    border-top: 1px solid rgba(217, 70, 239, 0.15) !important;
 }
 
 footer p {
@@ -1857,13 +1687,50 @@ footer p {
 }
 
 footer a {
-    color: var(--keno-purple-light) !important;
+    color: var(--keno-accent-light) !important;
 }
 
 footer a:hover {
     color: var(--keno-white) !important;
 }
 
+.footer-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    font-size: 0.85rem;
+}
+
+.footer-bar p {
+    margin: 0;
+}
+
+.footer-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+footer .footer-links a {
+    color: var(--keno-muted) !important;
+    text-decoration: none;
+}
+
+footer .footer-links a:hover {
+    color: var(--keno-white) !important;
+}
+
+footer .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.footer-links svg {
+    width: 0.9rem;
+    height: 0.9rem;
+    fill: currentColor;
+}
 
 /* 10. 404 ------------------------------------------------------------------ */
 
@@ -1877,14 +1744,9 @@ footer a:hover {
     padding-bottom: 40px;
 }
 
-/* Only the footer follows, so the grid must stop with the message */
-.error-page::after {
-    bottom: 0;
-}
-
 .error-code {
     margin-bottom: 0.5rem;
-    color: var(--keno-purple-light);
+    color: var(--keno-accent-light);
     font-family: "Adumu", "Inter", serif;
     font-size: clamp(5rem, 18vw, 9rem);
     line-height: 1;
@@ -1894,25 +1756,24 @@ footer a:hover {
     display: inline-block;
     margin-top: 1.5rem;
     padding: 0.6rem 1.5rem;
-    border: 1px solid rgba(168, 85, 247, 0.5);
+    border: 1px solid rgba(217, 70, 239, 0.5);
     border-radius: 999px;
-    background-color: rgba(168, 85, 247, 0.18);
+    background-color: rgba(217, 70, 239, 0.18);
     color: #fff;
     text-decoration: none;
     transition: background-color 0.2s ease;
 }
 
 .error-home:hover {
-    background-color: rgba(168, 85, 247, 0.32);
+    background-color: rgba(217, 70, 239, 0.32);
     color: #fff;
 }
-
 
 /* 11. Accessibility -------------------------------------------------------- */
 
 /* Visible keyboard focus everywhere (mouse clicks don't trigger it) */
 :focus-visible {
-    outline: 2px solid var(--keno-purple-light);
+    outline: 2px solid var(--keno-accent-light);
     outline-offset: 2px;
 }
 
@@ -1941,12 +1802,45 @@ button,
         scroll-behavior: auto !important;
     }
 
-    .suggestion:hover,
-    .suggestion:hover img,
-    #social-media-share .share-buttons a:hover,
     .blog-content .team-link:hover,
-    .article-author-avatar:hover,
     .team-member-avatar:hover {
         transform: none;
     }
+}
+
+/* Latest article without a cover: the text takes the full width */
+.home-lead:not(:has(img)) {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.home-lead-media:not(:has(img)) {
+    display: none;
+}
+
+/* Authors on the home and list pages */
+.home-bylines {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 1rem;
+    margin: 0.5rem 0;
+}
+
+:is(.home, .blog-content) .byline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--keno-white);
+    text-decoration: none;
+}
+
+:is(.home, .blog-content) .byline:hover {
+    color: var(--keno-accent-light);
+}
+
+:is(.home, .blog-content) .byline img {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    object-fit: cover;
 }

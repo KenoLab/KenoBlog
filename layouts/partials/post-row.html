@@ -1,0 +1,9 @@
+<li class="home-row">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+    <div>
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        {{ with .Description }}<p class="home-summary">{{ . }}</p>{{ end }}
+        {{ with partial "byline.html" . }}<div class="home-meta home-bylines">{{ . }}</div>{{ end }}
+    </div>
+    <div class="home-thumb">{{ partial "card-image.html" . }}</div>
+</li>
