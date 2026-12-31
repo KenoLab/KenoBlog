@@ -1154,6 +1154,13 @@ main.bg-offwhite::before {
     border-bottom: 1px solid var(--keno-border);
 }
 
+/* Pages such as Team only have the title: no rule under it */
+.article-header:not(:has(.article-byline)) {
+    margin-bottom: 1rem;
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
 .article-header figure {
     margin: 0;
 }

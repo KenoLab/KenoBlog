@@ -27,8 +27,9 @@ Babyfoot player.
 
 {{< /team-member >}}
 
-{{< team-member author="f4doli" >}}
-<img src="/img/hello.gif" alt="goaaaaat" class="team-member-media">
+{{< team-member author="f4doli" website="https://blog.f4doli.xyz/" >}}
+
+Unfortunately, I like too many things
 
 {{< /team-member >}}
 
